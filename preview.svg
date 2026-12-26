@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="دفاتر بداية المشروع — Small Business Starter Books">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2e28"/><stop offset=".6" stop-color="#123f36"/><stop offset="1" stop-color="#1a5a4a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9a24b"/><stop offset="1" stop-color="#e6c87a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="28" y="28" width="1144" height="574" rx="26" fill="none" stroke="#e6c87a" stroke-opacity=".55" stroke-width="2"/>
+  <circle cx="1050" cy="90" r="150" fill="#c9a24b" fill-opacity=".14"/>
+  <circle cx="110" cy="560" r="170" fill="#e6c87a" fill-opacity=".10"/>
+  <text x="1090" y="118" text-anchor="end" font-family="Georgia,serif" font-size="27" letter-spacing="5" fill="#e6c87a">SMALL BUSINESS STARTER BOOKS</text>
+  <text x="1090" y="232" text-anchor="end" font-family="'Traditional Arabic',Georgia,serif" font-size="92" font-weight="700" fill="#ffffff">دفاتر بداية المشروع</text>
+  <text x="1090" y="300" text-anchor="end" font-family="Tahoma,Arial,sans-serif" font-size="31" fill="#e9f2ec">قيود متوازنة · ميزان مراجعة · أرباح وخسائر · مركز مالي</text>
+  <rect x="850" y="338" width="240" height="8" rx="4" fill="url(#gold)"/>
+  <g font-family="Tahoma,Arial,sans-serif" font-size="25" fill="#10231f">
+    <rect x="820" y="392" width="270" height="104" rx="18" fill="#fffdf7"/>
+    <text x="1062" y="432" text-anchor="end" fill="#5c6f68" font-size="21">فرق ميزان المراجعة</text>
+    <text x="1062" y="478" text-anchor="end" font-size="38" font-weight="700" fill="#177245">0.00 ✓</text>
+    <rect x="520" y="392" width="270" height="104" rx="18" fill="#fffdf7"/>
+    <text x="762" y="432" text-anchor="end" fill="#5c6f68" font-size="21">مدين = دائن</text>
+    <text x="762" y="478" text-anchor="end" font-size="38" font-weight="700" fill="#123f36">كل قيد</text>
+    <rect x="220" y="392" width="270" height="104" rx="18" fill="#fffdf7"/>
+    <text x="462" y="432" text-anchor="end" fill="#5c6f68" font-size="21">البيانات</text>
+    <text x="462" y="478" text-anchor="end" font-size="38" font-weight="700" fill="#c9a24b">SAMPLE</text>
+  </g>
+  <text x="1090" y="562" text-anchor="end" font-family="Tahoma,Arial,sans-serif" font-size="26" fill="#ffe9b0">إعداد أحمد عزت أحمد — محاسب · أداة تعلّم ومتابعة يومية</text>
+</svg>
