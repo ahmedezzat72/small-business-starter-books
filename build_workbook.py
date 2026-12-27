@@ -156,7 +156,7 @@ def build():
     ws = wb.active
     ws.title = "لوحة المتابعة"
     setup(ws, "دفاتر بداية المشروع — لوحة المتابعة",
-          "مؤشرات وفحوص فرق صفري محسوبة من دليل الحسابات وقيود اليومية. إعداد: أحمد عزت أحمد (محاسب) — بيانات SAMPLE.",
+          "مؤشرات وفحوص فرق صفري محسوبة من دليل الحسابات وقيود اليومية. إعداد: أحمد عزت أحمد (محاسب) — بيانات SAMPLE اختيارية. الاصدار 2 — 2026-12-27.",
           [34, 22, 34, 22])
     header_row(ws, 4, ["المؤشر", "القيمة (جنيه)", "فحص التوازن", "الفرق (يجب أن يكون صفرًا)"])
     acc = "'دليل الحسابات'"
@@ -271,8 +271,8 @@ def build():
     ws = wb.create_sheet("قيود اليومية")
     setup(ws, "قيود اليومية",
           "كل قيد سطران أو أكثر بنفس المرجع، ومجموع المدين يساوي الدائن. عمود «فرق المرجع» يكشف أي قيد غير متوازن.",
-          [14, 12, 38, 14, 30, 16, 16, 16])
-    header_row(ws, 4, ["التاريخ", "المرجع", "البيان", "كود الحساب", "اسم الحساب", "مدين", "دائن", "فرق المرجع"])
+          [14, 12, 38, 14, 30, 16, 16, 16, 14])
+    header_row(ws, 4, ["التاريخ", "المرجع", "البيان", "كود الحساب", "اسم الحساب", "مدين", "دائن", "فرق المرجع", "الحالة"])
     for i in range(JRN_LAST - JRN_FIRST + 1):
         r = JRN_FIRST + i
         if i < len(JOURNAL):
@@ -290,6 +290,7 @@ def build():
         put(ws, r, 7, credit, fill=YELLOW, fmt=MONEY, align=CENTER)
         put(ws, r, 8, f'=IF(B{r}="","",SUMIF(B{JRN_FIRST}:B{JRN_LAST},B{r},F{JRN_FIRST}:F{JRN_LAST})-SUMIF(B{JRN_FIRST}:B{JRN_LAST},B{r},G{JRN_FIRST}:G{JRN_LAST}))',
             fill=BLUE, fmt=MONEY, align=CENTER)
+        put(ws, r, 9, "مرحل" if i < len(JOURNAL) else None, fill=YELLOW, align=CENTER)
     r = JRN_LAST + 1
     put(ws, r, 3, "إجمالي القيود", fill=TOTAL_FILL, font=BOLD)
     put(ws, r, 6, f"=SUM(F{JRN_FIRST}:F{JRN_LAST})", fill=TOTAL_FILL, font=BOLD, fmt=MONEY, align=CENTER)
@@ -299,6 +300,8 @@ def build():
     codes = ",".join(a[0] for a in ACCOUNTS)
     dv = DataValidation(type="list", formula1=f'"{codes}"', allow_blank=True)
     ws.add_data_validation(dv); dv.add(f"D{JRN_FIRST}:D{JRN_LAST}")
+    dvs = DataValidation(type="list", formula1='"مسودة,مرحل,معكوس"', allow_blank=True)
+    ws.add_data_validation(dvs); dvs.add(f"I{JRN_FIRST}:I{JRN_LAST}")
     ws.sheet_properties.tabColor = DEEP2
 
     # ---------- 5) ميزان المراجعة ----------
@@ -403,7 +406,7 @@ def build():
         "ليست إقفالًا محاسبيًا كاملًا لنهاية الشهر، ولا إعدادًا أو تقديمًا لأي إقرار ضريبي، ولا تدقيقًا أو مراجعة خارجية.",
         "كل الأسماء والمبالغ خيالية SAMPLE. استبدل الأرصدة الافتتاحية والقيود ببيانات مشروعك الحقيقية على نسختك الخاصة.",
         "قبل أي قرار رسمي راجع محاسبك ومتطلبات جهة التسجيل والضرائب المختصة.",
-        "إعداد: أحمد عزت أحمد — محاسب. مشروع تعلّم وبورتفوليو.",
+        "الاصدار 2: في تطبيق الويب بداية فارغة ومسودة وترحيل وعكس وقفل فترة ونسخة JSON. اعداد: احمد عزت احمد — محاسب.",
     ]
     for i, note in enumerate(notes):
         rr = r + 2 + i
@@ -412,7 +415,7 @@ def build():
     ws.sheet_properties.tabColor = GOLD
 
     wb.properties.creator = "Ahmed Ezzat Ahmed"
-    wb.properties.title = "دفاتر بداية المشروع — Small Business Starter Books (SAMPLE)"
+    wb.properties.title = "دفاتر بداية المشروع الاصدار 2 — Small Business Starter Books"
     wb.properties.description = "Starter books learning tool: chart of accounts, journal, trial balance, P&L and balance-sheet summary. Fictional SAMPLE data."
     wb.active = wb["لوحة المتابعة"]
     wb.save(OUT)

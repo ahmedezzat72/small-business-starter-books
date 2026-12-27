@@ -78,6 +78,30 @@ out.csvRoundTrip = [back.accepted.length, back.rejected.length];
 const S3 = seedState(); S3.entries = back.accepted;
 out.csvRoundTripTbDiff = trialBalance(S3).diff;
 out.csvRoundTripProfit = profitLoss(S3).netProfit;
+// v2 real-use
+const E = emptyState();
+out.empty = [E.entries.length, E.accounts.every(a=>!a.openingDebit&&!a.openingCredit), trialBalance(E).diff, E.mode];
+const D = seedState(); const draft = buildQuickEntry({{type:'sale_cash',date:'2026-12-24',amount:9999,desc:'draft'}}); draft.status='draft'; D.entries.push(draft);
+out.draftExcluded = profitLoss(D).netProfit === 1150;
+const R = seedState(); const rev = reverseEntry(R,'s1','2026-12-25','تصحيح تجريبي');
+out.reversal = [rev.status, R.entries[0].status, profitLoss(R).netProfit, trialBalance(R).diff];
+let revThrew=false; try{{ reverseEntry(R,'s1','2026-12-26','again'); }}catch(e){{ revThrew=true; }}
+out.reversalTwiceRejected = revThrew;
+const L = seedState(); L.lockedMonths=['2026-12'];
+out.lockedRejected = !validateEntry(L,{{date:'2026-12-15',desc:'x',status:'posted',lines:[{{account:'1000',debit:10,credit:0}},{{account:'4000',debit:0,credit:10}}]}}).ok;
+out.lockedDraftOk = validateEntry(L,{{date:'2026-12-15',desc:'x',status:'draft',lines:[{{account:'1000',debit:10,credit:0}},{{account:'4000',debit:0,credit:10}}]}}).ok;
+const ar = importPreviewRows(seedState(), [['التاريخ','المرجع','البيان','كود الحساب','مدين','دائن','الحالة'],
+ ['2026-12-01','A1','بيع','1000','١٠٠٠','0','مرحل'],['2026-12-01','A1','بيع','4000','0','1000','مرحل'],
+ ['bad','A2','خطا','1000','50','0',''],['bad','A2','خطا','4000','0','40','']]);
+out.arImport = [ar.accepted.length, ar.rejected.length, ar.rejected[0].row, ar.accepted[0].status];
+const bk = restoreBackup(JSON.parse(JSON.stringify(makeBackup(seedState()))));
+out.backupRoundTrip = [bk.entries.length, trialBalance(bk).diff];
+let badBk=false; try{{ restoreBackup({{app:'other',state:seedState()}}); }}catch(e){{ badBk=true; }}
+out.backupForeignRejected = badBk;
+const mig = migrateState({{accounts:seedState().accounts,entries:[{{id:'x',date:'2026-01-01',desc:'old',source:'manual',lines:[{{account:'1000',debit:5,credit:0}},{{account:'4000',debit:0,credit:5}}]}}]}});
+out.migration = [mig.entries[0].status, mig.mode, mig.version];
+out.xmlSheets = (buildSpreadsheetML(seedState()).match(/<Worksheet /g)||[]).length;
+out.exportSheetNames = exportSheets(seedState()).map(s=>s.name);
 // CSV import rejects unbalanced + unknown-account groups, accepts good group
 const bad = ['date,ref,description,source,account_code,debit,credit',
  '2026-12-25,BAD-1,unbalanced,import,1000,500,0',
@@ -131,6 +155,16 @@ console.log(JSON.stringify(out));
         check("CSV round-trip preserves TB diff 0 and profit", o["csvRoundTripTbDiff"] == 0 and o["csvRoundTripProfit"] == 1150)
         check("CSV import accepts 1 good, rejects 2 bad groups", o["csvImport"] == [1, 2], str(o["csvImport"]))
         check("sample-data.csv imports as 12 balanced entries", o["sampleCsv"] == [12, 0], str(o["sampleCsv"]))
+        check("v2 empty start zero openings", o["empty"] == [0, True, 0, "empty"], str(o["empty"]))
+        check("v2 draft excluded from reports", o["draftExcluded"] is True)
+        check("v2 reversal cancels and stays balanced", o["reversal"] == ["posted", "reversed", -5350, 0], str(o["reversal"]))
+        check("v2 double reversal rejected", o["reversalTwiceRejected"] is True)
+        check("v2 locked month blocks posted, allows draft", o["lockedRejected"] and o["lockedDraftOk"])
+        check("v2 Arabic import preview numbered errors", o["arImport"] == [1, 1, 4, "posted"], str(o["arImport"]))
+        check("v2 JSON backup round-trip", o["backupRoundTrip"] == [12, 0], str(o["backupRoundTrip"]))
+        check("v2 foreign backup rejected", o["backupForeignRejected"] is True)
+        check("v2 old data migration preserves posted", o["migration"] == ["posted", "real", 2], str(o["migration"]))
+        check("v2 formatted Excel export 6 sheets local", o["xmlSheets"] == 6, str(o["xmlSheets"]))
 
 # ---------- Responsive / UX statics ----------
 statics = {
@@ -144,7 +178,9 @@ statics = {
     "fluid canvas charts": "width:100%" in HTML and "<canvas" in HTML,
     "breakpoints 1024/820/560/360": all(f"max-width:{w}px" in HTML for w in (1024, 820, 560, 360)),
     "localStorage persistence": "localStorage" in HTML,
-    "reset SAMPLE": "resetBtn" in HTML and "seedState()" in HTML,
+    "wipe + sample optional": "wipeBtn" in HTML and "sampleBtn" in HTML and "مسح" in HTML,
+    "v2 guide + opening wizard + lock": all(x in HTML for x in ("دليل الاستخدام","معالج الارصدة الافتتاحية","قفل الفترة","ملحوظات التدقيق")),
+    "v2 json + excel local no CDN": "backupBtn" in HTML and "exportXlsBtn" in HTML and "cdn" not in HTML.lower(),
     "CSV import/export UI": "exportBtn" in HTML and "importFile" in HTML,
     "print stylesheet": "@media print" in HTML,
     "month checklist": "checklist" in HTML,
@@ -259,3 +295,14 @@ print(f"\n{len(passed)} passed, {len(failed)} failed")
 if failed:
     print("FAILED:", "; ".join(failed))
     sys.exit(1)
+
+# --- Ahmed formatted Excel export check ---
+def _excel_export_check():
+    import pathlib as _p
+    _html = (_p.Path(__file__).resolve().parent.parent / "index.html").read_text(encoding="utf-8")
+    assert "buildSpreadsheetML" in _html, "local excel export missing"
+    assert "تصدير تقرير Excel" in _html, "excel export button missing"
+    assert "cdn" not in _html.lower(), "CDN must be removed"
+    print("PASS formatted Excel export present")
+_excel_export_check()
+

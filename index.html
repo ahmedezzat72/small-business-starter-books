@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="دفاتر بداية المشروع — دليل حسابات وقيود يومية وميزان مراجعة وقوائم ملخصة لتعلم ومتابعة حسابات مشروع صغير. بيانات تجريبية SAMPLE.">
+<meta name="description" content="دفاتر بداية المشروع الاصدار 2 للاستخدام الفعلي — بداية فارغة، دليل حسابات وارصدة افتتاحية وقيود مسودة ومرحلة وعكسية وميزان مراجعة وقوائم ملخصة. SAMPLE اختياري.">
 <title>دفاتر بداية المشروع | Small Business Starter Books — أحمد عزت أحمد</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
@@ -146,15 +146,15 @@ footer{color:var(--muted);text-align:center;padding:26px 10px calc(30px + env(sa
 <div class="wrap">
 <header class="hero">
   <div class="hero-in">
-    <div class="eyebrow"><span class="badge">SAMPLE — بيانات تجريبية</span><span>أداة تعلّم ومتابعة يومية لمشروع صغير</span></div>
+    <div class="eyebrow"><span class="badge">الاصدار 2 — 2026-12-27 للاستخدام الفعلي</span><span id="modeBar">بداية فارغة لبياناتك، او حمل SAMPLE اختياري</span></div>
     <h1>دفاتر بداية المشروع</h1>
     <div class="latin">SMALL BUSINESS STARTER BOOKS</div>
-    <p>دليل حسابات بسيط، إدخال سريع للمبيعات والمشتريات والمصروفات يتحوّل تلقائيًا إلى قيود يومية متوازنة، أستاذ وميزان مراجعة، وملخّص أرباح وخسائر ومركز مالي — مع فحوص فرق صفري تظهر أمامك دائمًا.</p>
-    <p>إعداد: <strong>أحمد عزت أحمد</strong> — محاسب. مشروع تعلّم وبورتفوليو ببيانات خيالية بالكامل.</p>
+    <p>دليل حسابات بسيط، إدخال سريع للمبيعات والمشتريات والمصروفات يتحول تلقائيًا إلى قيود يومية متوازنة، أستاذ وميزان مراجعة، وملخص أرباح وخسائر ومركز مالي — مع فحوص فرق صفري تظهر أمامك دائمًا.</p>
+    <p>اعداد: <strong>احمد عزت احمد</strong> — محاسب. بياناتك تحفظ محليا في متصفحك وغير مضمونة، فخذ نسخة JSON احتياطية بانتظام. بيانات SAMPLE خيالية واختيارية فقط.</p>
     <div class="hero-actions">
       <a class="btn gold" href="#quick">ابدأ الإدخال السريع</a>
       <a class="btn ghost" href="#reports">شاهد التقارير</a>
-      <button class="btn ghost" type="button" id="printBtn">طباعة الملخّص</button>
+      <button class="btn ghost" type="button" id="printBtn">طباعة الملخص</button>
     </div>
   </div>
 </header>
@@ -162,7 +162,7 @@ footer{color:var(--muted);text-align:center;padding:26px 10px calc(30px + env(sa
 <nav class="pills" aria-label="أقسام الصفحة">
   <a href="#dashboard">اللوحة</a><a href="#quick">إدخال سريع</a><a href="#journal">قيود اليومية</a>
   <a href="#accounts">دليل الحسابات</a><a href="#ledger">الأستاذ والميزان</a><a href="#reports">التقارير</a>
-  <a href="#checklist">قائمة الشهر</a><a href="#data">البيانات CSV</a>
+  <a href="#checklist">قائمة الشهر وقفل الفترة</a><a href="#data">البيانات والاستيراد</a><a href="#guide">دليل الاستخدام</a>
 </nav>
 
 <main>
@@ -178,7 +178,7 @@ footer{color:var(--muted);text-align:center;padding:26px 10px calc(30px + env(sa
 </section>
 
 <section class="card" id="quick">
-  <h2>إدخال سريع — العملية تتحوّل إلى قيد</h2>
+  <h2>إدخال سريع — العملية تتحول إلى قيد</h2>
   <p class="sub">اختر نوع العملية والمبلغ، وسيُبنى القيد المحاسبي بمنطق ثابت وواضح: بيع نقدي (مدين نقدية / دائن مبيعات)، بيع آجل (مدين عملاء / دائن مبيعات)، شراء، مصروف، تحصيل من عميل، سداد لمورد، إيداع مالك، أو مسحوبات.</p>
   <form id="quickForm">
     <div class="fields">
@@ -199,6 +199,7 @@ footer{color:var(--muted);text-align:center;padding:26px 10px calc(30px + env(sa
       <label><span>النقدية / البنك</span>
         <select id="qCash"><option value="1000">1000 — النقدية بالخزنة</option><option value="1010">1010 — البنك</option></select></label>
       <label><span>حساب المصروف (عند اختيار مصروف)</span><select id="qExpense"></select></label>
+      <label><span>حالة القيد</span><select id="qStatus"><option value="posted">مرحل (يؤثر في التقارير)</option><option value="draft">مسودة (لا تؤثر)</option></select></label>
       <label><span>البيان</span><input type="text" id="qDesc" placeholder="مثال: بيع بضاعة — عميل تجريبي" maxlength="120"></label>
     </div>
     <div class="balance-bar" id="quickPreview" aria-live="polite">معاينة القيد ستظهر هنا.</div>
@@ -209,11 +210,12 @@ footer{color:var(--muted);text-align:center;padding:26px 10px calc(30px + env(sa
 
 <section class="card" id="journal">
   <h2>قيود اليومية</h2>
-  <p class="sub">منشئ قيود يدوي بسطور متعددة: لا يُحفظ أي قيد إلا إذا تساوى مجموع المدين مع الدائن تمامًا. يمكنك حذف أي قيد، وتُعاد كل التقارير حسابها فورًا.</p>
+  <p class="sub">منشئ قيود يدوي بسطور متعددة: لا يُحفظ أي قيد إلا إذا تساوى مجموع المدين مع الدائن تمامًا. المسودة لا تؤثر في التقارير حتى ترحلها، والقيد المرحل لا يحذف صامتا بل يعكس بقيد عكسي، والحذف للمسودة فقط.</p>
   <form id="journalForm">
     <div class="fields">
       <label><span>التاريخ</span><input type="date" id="jDate" required></label>
       <label><span>المرجع</span><input type="text" id="jRef" placeholder="JV-001" maxlength="30"></label>
+      <label><span>حالة القيد</span><select id="jStatus"><option value="posted">مرحل</option><option value="draft">مسودة</option></select></label>
       <label><span>البيان</span><input type="text" id="jDesc" placeholder="بيان القيد" maxlength="140" required></label>
     </div>
     <h3>سطور القيد</h3>
@@ -229,19 +231,20 @@ footer{color:var(--muted);text-align:center;padding:26px 10px calc(30px + env(sa
   <h3>سجل القيود</h3>
   <div class="filters">
     <label><span>بحث (بيان / مرجع / حساب)</span><input type="search" id="fSearch" placeholder="ابحث…"></label>
-    <label><span>المصدر</span><select id="fSource"><option value="">الكل</option><option value="quick">إدخال سريع</option><option value="manual">قيد يدوي</option><option value="sample">بيانات SAMPLE</option><option value="import">استيراد CSV</option></select></label>
+    <label><span>المصدر</span><select id="fSource"><option value="">الكل</option><option value="quick">إدخال سريع</option><option value="manual">قيد يدوي</option><option value="sample">بيانات SAMPLE</option><option value="import">استيراد</option><option value="reversal">قيد عكسي</option></select></label>
+    <label><span>الحالة</span><select id="fStatus"><option value="">الكل</option><option value="draft">مسودة</option><option value="posted">مرحل</option><option value="reversed">معكوس</option></select></label>
     <label><span>من تاريخ</span><input type="date" id="fFrom"></label>
     <label><span>إلى تاريخ</span><input type="date" id="fTo"></label>
   </div>
   <div class="table-wrap"><table id="journalTable">
-    <thead><tr><th>التاريخ</th><th>المرجع</th><th>البيان</th><th>الحساب</th><th>مدين</th><th>دائن</th><th>المصدر</th><th class="no-print">إجراء</th></tr></thead>
+    <thead><tr><th>التاريخ</th><th>المرجع</th><th>البيان</th><th>الحساب</th><th>مدين</th><th>دائن</th><th>المصدر والحالة</th><th class="no-print">اجراء</th></tr></thead>
     <tbody></tbody><tfoot></tfoot>
   </table></div>
 </section>
 
 <section class="card" id="accounts">
   <h2>دليل الحسابات والأرصدة الافتتاحية</h2>
-  <p class="sub">الأرصدة الافتتاحية التجريبية متوازنة (مدين = دائن). أضف حسابًا جديدًا أو عدّل رصيده الافتتاحي، وسيظهر أثره في الميزان والتقارير. لا يمكن حذف حساب مستخدم في قيود.</p>
+  <p class="sub">الأرصدة الافتتاحية التجريبية متوازنة (مدين = دائن). أضف حسابًا جديدًا أو عدل رصيده الافتتاحي، وسيظهر أثره في الميزان والتقارير. لا يمكن حذف حساب مستخدم في قيود.</p>
   <form id="accountForm">
     <div class="fields">
       <label><span>كود الحساب</span><input type="text" id="aCode" placeholder="مثال: 5600" maxlength="12" required></label>
@@ -259,6 +262,16 @@ footer{color:var(--muted);text-align:center;padding:26px 10px calc(30px + env(sa
     </div>
     <div class="msg" id="accountMsg" role="status"></div>
   </form>
+  <h3>معالج الارصدة الافتتاحية</h3>
+  <p class="sub">ادخل رصيد اول المدة لكل حساب من ميزانك الافتتاحي، وراقب فرق الافتتاحي حتى يصل صفر قبل بدء القيود. الاصول والمصروفات غالبا مدين، والالتزامات والملكية والايرادات غالبا دائن.</p>
+  <form id="openingForm"><div class="fields">
+    <label><span>الحساب</span><select id="oAccount"></select></label>
+    <label><span>الجانب</span><select id="oSide"><option value="debit">مدين</option><option value="credit">دائن</option></select></label>
+    <label><span>المبلغ</span><input type="number" id="oAmount" min="0" step="0.01" inputmode="decimal" required></label>
+    <label><span>ملحوظة تدقيق</span><input type="text" id="oNote" maxlength="120" placeholder="مصدر الرصيد الافتتاحي"></label>
+  </div><div class="balance-bar" id="openingBar" aria-live="polite"></div>
+  <div class="actions"><button class="btn gold" type="submit">تطبيق الرصيد الافتتاحي</button></div>
+  <div class="msg" id="openingMsg" role="status"></div></form>
   <div class="table-wrap" style="margin-top:16px"><table id="accountsTable">
     <thead><tr><th>الكود</th><th>الحساب</th><th>النوع</th><th>افتتاحي مدين</th><th>افتتاحي دائن</th><th>الرصيد الحالي</th><th>طبيعته</th><th class="no-print">إجراء</th></tr></thead>
     <tbody></tbody>
@@ -289,14 +302,14 @@ footer{color:var(--muted);text-align:center;padding:26px 10px calc(30px + env(sa
 </section>
 
 <section class="card" id="reports">
-  <h2>التقارير الملخّصة</h2>
-  <p class="sub">ملخّص أرباح وخسائر ومركز مالي مبسّط من نفس القيود — للفهم والمتابعة، وليس قوائم مالية مدققة.</p>
+  <h2>التقارير الملخصة</h2>
+  <p class="sub">ملخص أرباح وخسائر ومركز مالي مبسط من نفس القيود — للفهم والمتابعة، وليس قوائم مالية مدققة.</p>
   <div class="grid3">
     <div class="statement" id="plBox"></div>
     <div class="statement" id="bsBox"></div>
     <div class="statement" id="arApBox"></div>
   </div>
-  <div class="note" style="margin-top:16px"><strong>حدود الأداة بصراحة:</strong> هذه دفاتر بداية للتعلّم والتنظيم اليومي ومراجعة التوازن. ليست إقفالًا محاسبيًا كاملًا لنهاية الشهر، ولا إعدادًا أو تقديمًا لأي إقرار ضريبي، ولا تدقيقًا أو مراجعة خارجية. قبل أي قرار رسمي راجع محاسبك ومتطلبات جهة التسجيل والضرائب المختصة.</div>
+  <div class="note" style="margin-top:16px"><strong>حدود الأداة بصراحة:</strong> هذه دفاتر بداية للتعلم والتنظيم اليومي ومراجعة التوازن. ليست إقفالًا محاسبيًا كاملًا لنهاية الشهر، ولا إعدادًا أو تقديمًا لأي إقرار ضريبي، ولا تدقيقًا أو مراجعة خارجية. قبل أي قرار رسمي راجع محاسبك ومتطلبات جهة التسجيل والضرائب المختصة.</div>
 </section>
 
 <section class="card" id="checklist">
@@ -306,23 +319,53 @@ footer{color:var(--muted);text-align:center;padding:26px 10px calc(30px + env(sa
   <p id="checkSummary" aria-live="polite"></p>
   <ul class="checklist" id="checklistUl"></ul>
   <div class="actions"><button class="btn light" type="button" id="checkReset">تصفير القائمة لشهر جديد</button></div>
+  <h3>قفل الفترة</h3>
+  <p class="sub">بعد مراجعة الشهر اقفله حتى لا تدخل او ترحل قيود بتاريخ داخله بالخطا. فك القفل ممكن ويسجل في ملحوظات التدقيق.</p>
+  <div class="fields" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+    <label><span>الشهر</span><input type="month" id="lockMonth"></label>
+  </div>
+  <div class="actions"><button class="btn" type="button" id="lockBtn">قفل الشهر</button><button class="btn light" type="button" id="unlockBtn">فك القفل</button></div>
+  <div class="msg" id="lockMsg" role="status"></div>
+  <p id="lockedList" aria-live="polite"></p>
+  <h3>ملحوظات التدقيق</h3><div class="table-wrap"><table id="auditTable"><thead><tr><th>الوقت</th><th>الحدث</th><th>التفاصيل</th></tr></thead><tbody></tbody></table></div>
 </section>
 
 <section class="card" id="data">
-  <h2>البيانات: CSV والحفظ والاستعادة</h2>
-  <p class="sub">تُحفظ بياناتك تلقائيًا في متصفحك (localStorage) ولا تغادر جهازك. صدّر القيود CSV للنسخ الاحتياطي أو لفتحها في جدول بيانات، واستورد ملفًا بنفس الأعمدة: <span dir="ltr">date,ref,description,source,account_code,debit,credit</span>. القيود غير المتوازنة أو ذات الحسابات غير المعروفة تُرفض عند الاستيراد مع توضيح السبب.</p>
+  <h2>البيانات: استيراد وتصدير ونسخ احتياطي</h2>
+  <p class="sub">بياناتك تحفظ تلقائيا في متصفحك فقط وغير مضمونة. الاستيراد من Excel او CSV بعناوين عربية او انجليزية: التاريخ، المرجع، البيان، كود الحساب، مدين، دائن، الحالة. تظهر معاينة واخطاء مرقمة بالصف قبل اي تطبيق، والصفوف الخاطئة تتخطى. القيد المستورد مسودة ما لم تحدد حالته مرحل.</p>
   <div class="actions">
+    <button class="btn gold" type="button" id="exportXlsBtn">تصدير تقرير Excel منسق</button>
     <button class="btn" type="button" id="exportBtn">تصدير القيود CSV</button>
-    <label class="btn light" for="importFile" style="cursor:pointer">استيراد CSV</label>
-    <input class="sr" type="file" id="importFile" accept=".csv,text/csv">
-    <button class="btn danger" type="button" id="resetBtn">استعادة بيانات SAMPLE</button>
+    <label class="btn light" for="importFile" style="cursor:pointer">استيراد Excel / CSV</label>
+    <input class="sr" type="file" id="importFile" accept=".csv,.xlsx,.xls,text/csv">
+    <button class="btn" type="button" id="backupBtn">نسخة احتياطية JSON</button>
+    <label class="btn light" for="restoreFile" style="cursor:pointer">استعادة نسخة JSON</label>
+    <input class="sr" type="file" id="restoreFile" accept=".json,application/json">
+    <button class="btn light" type="button" id="sampleBtn">تحميل بيانات SAMPLE التجريبية</button>
+    <button class="btn danger" type="button" id="wipeBtn">اعادة تهيئة / مسح كل البيانات</button>
   </div>
+  <div id="importPreview" aria-live="polite"></div>
   <div class="msg" id="dataMsg" role="status"></div>
+</section>
+<section class="card" id="guide">
+  <h2>دليل الاستخدام</h2>
+  <ol>
+    <li>ابدأ فارغا بدليل الحسابات الجاهز، او حمل SAMPLE للتجربة ثم امسحها بكتابة «مسح».</li>
+    <li>ادخل الارصدة الافتتاحية من المعالج حتى يصبح فرق الافتتاحي صفر.</li>
+    <li>سجل العمليات اليومية من الادخال السريع، واشرح القيد قبل الحفظ من المعاينة: من المدين ومن الدائن ولماذا.</li>
+    <li>احفظ غير المؤكد مسودة، ورحله بعد المراجعة. المسودة لا تدخل الميزان ولا التقارير.</li>
+    <li>صحح المرحل بقيد عكسي مع سبب، ولا تحذفه صامتا.</li>
+    <li>راجع الاستاذ وميزان المراجعة والارباح والخسائر والمركز المالي والنقدية والعملاء والموردين.</li>
+    <li>استورد ملفك بعد مراجعة المعاينة والاخطاء المرقمة، وصدر Excel منسق للمراجعة او الطباعة.</li>
+    <li>في نهاية الشهر اكمل القائمة، خذ نسخة JSON، ثم اقفل الشهر.</li>
+    <li>قاموس سريع: المدين ما يدخل او يزيد اصلا ومصروفا، والدائن ما يخرج او يزيد التزاما وايرادا، والميزان اثبات تساوي الجانبين لا اثبات صحة التصنيف.</li>
+  </ol>
+  <div class="note">حدود الاداة: دفاتر بداية للتنظيم والتعلم ومراجعة التوازن، ليست اقفالا كاملا ولا تقديم ضريبة ولا تدقيقا خارجيا.</div>
 </section>
 </main>
 
 <footer>
-  دفاتر بداية المشروع — مشروع تعلّم وبورتفوليو ببيانات خيالية SAMPLE، إعداد أحمد عزت أحمد (محاسب).<br>
+  دفاتر بداية المشروع الاصدار 2 — اعداد احمد عزت احمد (محاسب). SAMPLE اختياري وخيالي، وبياناتك الفعلية محلية في متصفحك.<br>
   <a href="https://ahmedezzat72.github.io/">الموقع الشخصي</a> ·
   <a href="https://github.com/ahmedezzat72">GitHub</a> ·
   <a href="https://ahmedezzat72.github.io/small-business-starter-books/">رابط المشروع</a>
@@ -335,7 +378,7 @@ footer{color:var(--muted);text-align:center;padding:26px 10px calc(30px + env(sa
 function round2(n){return Math.round((Number(n)||0)*100)/100;}
 var TYPE_LABELS={asset:"أصل",liability:"التزام",equity:"حقوق ملكية",revenue:"إيراد",expense:"مصروف"};
 function seedState(){
-  return {
+  var s={
     accounts:[
       {code:"1000",name:"النقدية بالخزنة",type:"asset",openingDebit:15000,openingCredit:0},
       {code:"1010",name:"البنك",type:"asset",openingDebit:40000,openingCredit:0},
@@ -369,15 +412,18 @@ function seedState(){
       {id:"s11",date:"2026-12-20",ref:"D-001",desc:"مسحوبات مالك تجريبية",source:"sample",lines:[{account:"3100",debit:2000,credit:0},{account:"1000",debit:0,credit:2000}]},
       {id:"s12",date:"2026-12-22",ref:"S-004",desc:"بيع نقدي — عميل تجريبي د",source:"sample",lines:[{account:"1000",debit:5100,credit:0},{account:"4000",debit:0,credit:5100}]}
     ],
-    checklist:{}
+    checklist:{},lockedMonths:[],auditLog:[],mode:"sample",version:2
   };
+  s.entries.forEach(function(e){e.status="posted";});
+  return s;
 }
+function countsInBooks(e){return !e.status||e.status==="posted"||e.status==="reversed";}
 function accountMap(state){var m={};state.accounts.forEach(function(a){m[a.code]=a;});return m;}
 /* net > 0 means debit balance, net < 0 means credit balance */
 function computeBalances(state){
   var bal={};
   state.accounts.forEach(function(a){bal[a.code]=round2((a.openingDebit||0)-(a.openingCredit||0));});
-  state.entries.forEach(function(e){e.lines.forEach(function(l){
+  state.entries.forEach(function(e){if(!countsInBooks(e))return;e.lines.forEach(function(l){
     if(!(l.account in bal))bal[l.account]=0;
     bal[l.account]=round2(bal[l.account]+(l.debit||0)-(l.credit||0));
   });});
@@ -389,7 +435,8 @@ function entryTotals(entry){
 }
 function validateEntry(state,entry){
   var errors=[];var map=accountMap(state);
-  if(!entry.date)errors.push("التاريخ مطلوب");
+  if(!entry.date||!/^\d{4}-\d{2}-\d{2}$/.test(entry.date)||isNaN(Date.parse(entry.date)))errors.push("تاريخ صحيح مطلوب بصيغة YYYY-MM-DD");
+  if(entry.date&&state.lockedMonths&&state.lockedMonths.indexOf(entry.date.slice(0,7))>=0&&entry.status!=="draft")errors.push("الشهر "+entry.date.slice(0,7)+" مقفل، فك القفل اولا او احفظ مسودة");
   if(!entry.desc||!String(entry.desc).trim())errors.push("البيان مطلوب");
   var usable=entry.lines.filter(function(l){return l.account&&((Number(l.debit)||0)>0||(Number(l.credit)||0)>0);});
   if(usable.length<2)errors.push("القيد يحتاج سطرين على الأقل بمبالغ");
@@ -455,7 +502,7 @@ function cashSummary(state){
   var cash=round2(bal["1000"]||0),bank=round2(bal["1010"]||0);
   var map=accountMap(state);var opening=0,movement=0;
   ["1000","1010"].forEach(function(code){if(map[code])opening+=(map[code].openingDebit||0)-(map[code].openingCredit||0);});
-  state.entries.forEach(function(e){e.lines.forEach(function(l){
+  state.entries.forEach(function(e){if(!countsInBooks(e))return;e.lines.forEach(function(l){
     if(l.account==="1000"||l.account==="1010")movement+=(l.debit||0)-(l.credit||0);
   });});
   var total=round2(cash+bank);
@@ -467,7 +514,7 @@ function arApSummary(state){
 }
 function allChecks(state){
   var tb=trialBalance(state),bs=balanceSheet(state),cash=cashSummary(state);
-  var unbalanced=state.entries.filter(function(e){return entryTotals(e).diff!==0;}).length;
+  var unbalanced=state.entries.filter(function(e){return countsInBooks(e)&&entryTotals(e).diff!==0;}).length;
   var openingD=0,openingC=0;
   state.accounts.forEach(function(a){openingD+=a.openingDebit||0;openingC+=a.openingCredit||0;});
   return {
@@ -480,9 +527,9 @@ function allChecks(state){
 }
 function csvEscape(v){var s=String(v==null?"":v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
 function entriesToCSV(state){
-  var rows=[["date","ref","description","source","account_code","debit","credit"]];
+  var rows=[["date","ref","description","source","account_code","debit","credit","status"]];
   state.entries.forEach(function(e){e.lines.forEach(function(l){
-    rows.push([e.date,e.ref||"",e.desc,e.source||"manual",l.account,Number(l.debit||0).toFixed(2),Number(l.credit||0).toFixed(2)]);
+    rows.push([e.date,e.ref||"",e.desc,e.source||"manual",l.account,Number(l.debit||0).toFixed(2),Number(l.credit||0).toFixed(2),e.status||"posted"]);
   });});
   return rows.map(function(r){return r.map(csvEscape).join(",");}).join("\n")+"\n";
 }
@@ -498,30 +545,135 @@ function parseCSV(text){
   row.push(field);if(row.length>1||row[0]!=="")rows.push(row);
   return rows;
 }
-function importCSV(state,text){
-  var rows=parseCSV(text);
+function normHeader(s){return String(s==null?"":s).trim().toLowerCase().replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/\s+/g," ");}
+var HEADER_ALIASES={date:["date","التاريخ","تاريخ"],ref:["ref","reference","المرجع","مرجع","رقم القيد"],description:["description","desc","البيان","بيان","الوصف"],source:["source","المصدر"],account_code:["account_code","account","code","كود الحساب","الحساب","كود"],debit:["debit","مدين"],credit:["credit","دائن"],status:["status","الحاله","الحالة"]};
+function parseAmountAr(v){
+  if(v==null||v==="")return 0;
+  var s=String(v).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}).replace(/٫/g,".").replace(/٬|,/g,"").trim();
+  var n=parseFloat(s);return isNaN(n)?NaN:round2(n);
+}
+function excelDateToISO(v){
+  var s=String(v==null?"":v).trim();
+  if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);
+  var m=s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+  if(m)return m[3]+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[1]).padStart(2,"0");
+  var n=parseFloat(s);
+  if(!isNaN(n)&&n>20000&&n<80000){var d=new Date(Date.UTC(1899,11,30)+Math.round(n)*86400000);return d.toISOString().slice(0,10);}
+  return s;
+}
+function importPreviewRows(state,rows){
   if(!rows.length)throw new Error("الملف فارغ");
-  var header=rows[0].map(function(h){return String(h).trim().toLowerCase();});
-  var idx={};["date","ref","description","source","account_code","debit","credit"].forEach(function(k){idx[k]=header.indexOf(k);});
-  if(idx.date<0||idx.account_code<0||idx.debit<0||idx.credit<0)throw new Error("أعمدة CSV ناقصة: يلزم date, account_code, debit, credit على الأقل");
-  var groups={};var order=[];
+  var header=rows[0].map(normHeader);var idx={};
+  Object.keys(HEADER_ALIASES).forEach(function(k){idx[k]=-1;HEADER_ALIASES[k].forEach(function(a){var i=header.indexOf(normHeader(a));if(i>=0&&idx[k]<0)idx[k]=i;});});
+  if(idx.date<0||idx.account_code<0||idx.debit<0||idx.credit<0)throw new Error("اعمدة ناقصة: يلزم التاريخ وكود الحساب ومدين ودائن على الاقل");
+  var groups={},order=[],rowErrors=[];
   rows.slice(1).forEach(function(r,n){
+    var rowNo=n+2;
     if(!r.join("").trim())return;
-    var date=(r[idx.date]||"").trim(),ref=idx.ref>=0?(r[idx.ref]||"").trim():"";
-    var desc=idx.description>=0?(r[idx.description]||"").trim():"قيد مستورد";
+    var date=excelDateToISO(r[idx.date]),ref=idx.ref>=0?String(r[idx.ref]||"").trim():"";
+    var desc=idx.description>=0?String(r[idx.description]||"").trim():"قيد مستورد";
+    var debit=parseAmountAr(r[idx.debit]),credit=parseAmountAr(r[idx.credit]);
+    if(isNaN(debit)||isNaN(credit)){rowErrors.push({row:rowNo,errors:["مبلغ غير رقمي في مدين او دائن"]});return;}
+    var st=idx.status>=0?normHeader(r[idx.status]):"";
+    var status=(st==="posted"||st==="مرحل")?"posted":"draft";
     var key=date+"|"+ref+"|"+desc;
-    if(!groups[key]){groups[key]={id:"imp"+Date.now()+"-"+order.length,date:date,ref:ref,desc:desc,source:"import",lines:[]};order.push(key);}
-    groups[key].lines.push({account:(r[idx.account_code]||"").trim(),debit:round2(parseFloat(r[idx.debit])||0),credit:round2(parseFloat(r[idx.credit])||0)});
+    if(!groups[key]){groups[key]={id:"imp"+Date.now()+"-"+order.length,date:date,ref:ref,desc:desc,source:"import",status:status,lines:[],rows:[]};order.push(key);}
+    groups[key].lines.push({account:String(r[idx.account_code]||"").trim(),debit:debit,credit:credit});
+    groups[key].rows.push(rowNo);
   });
-  var accepted=[],rejected=[];
+  var accepted=[],rejected=rowErrors.slice();
   order.forEach(function(key){
     var e=groups[key];var v=validateEntry(state,e);
-    if(v.ok){e.lines=v.lines;accepted.push(e);}else rejected.push({ref:e.ref||e.date,errors:v.errors});
+    if(v.ok){e.lines=v.lines;accepted.push(e);}
+    else rejected.push({row:e.rows[0],ref:e.ref||e.date,errors:v.errors});
   });
+  rejected.sort(function(a,b){return a.row-b.row;});
   return {accepted:accepted,rejected:rejected};
 }
+function importCSV(state,text){return importPreviewRows(state,parseCSV(text));}
+function emptyState(){
+  var s=seedState();s.entries=[];s.mode="empty";s.checklist={};s.lockedMonths=[];s.auditLog=[];
+  s.accounts.forEach(function(a){a.openingDebit=0;a.openingCredit=0;});
+  return s;
+}
+function migrateState(s){
+  if(!s||!Array.isArray(s.accounts)||!Array.isArray(s.entries))return null;
+  s.version=2;if(!s.checklist)s.checklist={};if(!Array.isArray(s.lockedMonths))s.lockedMonths=[];
+  if(!Array.isArray(s.auditLog))s.auditLog=[];
+  s.entries.forEach(function(e){if(!e.status)e.status="posted";});
+  if(!s.mode)s.mode=s.entries.some(function(e){return e.source==="sample";})?"sample":"real";
+  return s;
+}
+function audit(state,event,detail){
+  if(!Array.isArray(state.auditLog))state.auditLog=[];
+  state.auditLog.unshift({at:new Date().toISOString(),event:event,detail:detail||""});
+  state.auditLog=state.auditLog.slice(0,200);
+}
+function reverseEntry(state,id,date,reason){
+  var e=state.entries.filter(function(x){return x.id===id;})[0];
+  if(!e)throw new Error("القيد غير موجود");
+  if(e.status==="draft")throw new Error("المسودة تحذف ولا تعكس");
+  if(e.reversedBy)throw new Error("القيد معكوس بالفعل");
+  if(!reason||!String(reason).trim())throw new Error("سبب العكس مطلوب");
+  var rev={id:"rev"+Date.now(),date:date,ref:(e.ref||"")+"-REV",desc:"عكس: "+e.desc+" — "+String(reason).trim(),source:"reversal",status:"posted",reversalOf:e.id,
+    lines:e.lines.map(function(l){return {account:l.account,debit:l.credit||0,credit:l.debit||0};})};
+  var v=validateEntry(state,rev);if(!v.ok)throw new Error(v.errors.join("؛ "));
+  e.status="reversed";e.reversedBy=rev.id;state.entries.push(rev);
+  audit(state,"قيد عكسي",rev.ref+" يعكس "+(e.ref||e.id)+": "+reason);
+  return rev;
+}
+function makeBackup(state){return {app:"small-business-starter-books",version:2,exportedAt:new Date().toISOString(),state:state};}
+function restoreBackup(obj){
+  var s=obj&&obj.state?obj.state:obj;
+  if(obj&&obj.app&&obj.app!=="small-business-starter-books")throw new Error("ملف نسخة من تطبيق اخر");
+  s=migrateState(JSON.parse(JSON.stringify(s||null)));
+  if(!s)throw new Error("نسخة غير صالحة: حسابات او قيود مفقودة");
+  var codes={};
+  s.accounts.forEach(function(a){
+    if(!a.code||!a.name||!TYPE_LABELS[a.type])throw new Error("حساب غير صالح في النسخة");
+    if(codes[a.code])throw new Error("كود حساب مكرر: "+a.code);codes[a.code]=1;
+    if((a.openingDebit||0)<0||(a.openingCredit||0)<0)throw new Error("رصيد افتتاحي سالب");
+  });
+  var ids={};
+  s.entries.forEach(function(e){
+    if(ids[e.id])throw new Error("قيد مكرر في النسخة");ids[e.id]=1;
+    var v=validateEntry({accounts:s.accounts,lockedMonths:[]},e);
+    if(!v.ok)throw new Error("قيد غير صالح في النسخة: "+v.errors.join("؛ "));
+  });
+  return s;
+}
+function exportSheets(state){
+  var tb=trialBalance(state),pl=profitLoss(state),bs=balanceSheet(state),cash=cashSummary(state),ar=arApSummary(state);
+  var map=accountMap(state);
+  var journal=[["التاريخ","المرجع","البيان","الحالة","الكود","الحساب","مدين","دائن"]];
+  state.entries.forEach(function(e){e.lines.forEach(function(l){journal.push([e.date,e.ref||"",e.desc,e.status||"posted",l.account,map[l.account]?map[l.account].name:"",l.debit||0,l.credit||0]);});});
+  return [
+    {name:"ملخص",rows:[["المؤشر","القيمة"],["النقدية والبنك",cash.total],["عملاء",ar.receivables],["موردون",ar.payables],["ايرادات",pl.totalRevenue],["مصروفات",pl.totalExpenses],["صافي النتيجة",pl.netProfit],["فرق الميزان",tb.diff]]},
+    {name:"دليل الحسابات",rows:[["الكود","الحساب","النوع","افتتاحي مدين","افتتاحي دائن"]].concat(state.accounts.map(function(a){return [a.code,a.name,TYPE_LABELS[a.type],a.openingDebit||0,a.openingCredit||0];}))},
+    {name:"قيود اليومية",rows:journal},
+    {name:"ميزان المراجعة",rows:[["الكود","الحساب","مدين","دائن"]].concat(tb.rows.map(function(r){return [r.code,r.name,r.debit,r.credit];})).concat([["الاجمالي","",tb.totalDebit,tb.totalCredit]])},
+    {name:"ارباح وخسائر",rows:[["البند","المبلغ"]].concat(pl.revenue.map(function(r){return [r.name,r.amount];})).concat([["اجمالي الايرادات",pl.totalRevenue]]).concat(pl.expenses.map(function(r){return [r.name,r.amount];})).concat([["اجمالي المصروفات",pl.totalExpenses],["صافي النتيجة",pl.netProfit]])},
+    {name:"مركز مالي",rows:[["البند","المبلغ"],["اجمالي الاصول",bs.totalAssets],["اجمالي الالتزامات",bs.totalLiabilities],["حقوق الملكية",bs.totalEquity],["نتيجة الفترة",bs.retainedProfit],["فرق التوازن",bs.diff]]}
+  ];
+}
+function xmlEsc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function buildSpreadsheetML(state){
+  var out='<?xml version="1.0" encoding="UTF-8"?>\n<?mso-application progid="Excel.Sheet"?>\n<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">';
+  out+='<Styles><Style ss:ID="head"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#0B2E28" ss:Pattern="Solid"/></Style><Style ss:ID="num"><NumberFormat ss:Format="#,##0.00"/></Style><Style ss:ID="tot"><Font ss:Bold="1"/><Interior ss:Color="#F4E3B2" ss:Pattern="Solid"/><NumberFormat ss:Format="#,##0.00"/></Style></Styles>';
+  exportSheets(state).forEach(function(sh){
+    out+='<Worksheet ss:Name="'+xmlEsc(sh.name)+'"><Table>';
+    sh.rows.forEach(function(r,ri){
+      out+='<Row>'+r.map(function(v){
+        if(typeof v==="number")return '<Cell ss:StyleID="'+(ri===sh.rows.length-1&&sh.rows.length>2?"tot":"num")+'"><Data ss:Type="Number">'+v+'</Data></Cell>';
+        return '<Cell'+(ri===0?' ss:StyleID="head"':"")+'><Data ss:Type="String">'+xmlEsc(v)+'</Data></Cell>';
+      }).join("")+'</Row>';
+    });
+    out+='</Table><WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><PageSetup><Layout ss:Orientation="Landscape" ss:FitToPage="1"/></PageSetup></WorksheetOptions></Worksheet>';
+  });
+  return out+'</Workbook>';
+}
 if(typeof module!=="undefined"&&module.exports){
-  module.exports={round2:round2,seedState:seedState,computeBalances:computeBalances,entryTotals:entryTotals,validateEntry:validateEntry,buildQuickEntry:buildQuickEntry,trialBalance:trialBalance,profitLoss:profitLoss,balanceSheet:balanceSheet,cashSummary:cashSummary,arApSummary:arApSummary,allChecks:allChecks,entriesToCSV:entriesToCSV,parseCSV:parseCSV,importCSV:importCSV};
+  module.exports={round2:round2,seedState:seedState,computeBalances:computeBalances,entryTotals:entryTotals,validateEntry:validateEntry,buildQuickEntry:buildQuickEntry,trialBalance:trialBalance,profitLoss:profitLoss,balanceSheet:balanceSheet,cashSummary:cashSummary,arApSummary:arApSummary,allChecks:allChecks,entriesToCSV:entriesToCSV,parseCSV:parseCSV,importCSV:importCSV,emptyState:emptyState,migrateState:migrateState,countsInBooks:countsInBooks,reverseEntry:reverseEntry,makeBackup:makeBackup,restoreBackup:restoreBackup,exportSheets:exportSheets,buildSpreadsheetML:buildSpreadsheetML,importPreviewRows:importPreviewRows,audit:audit};
 }
 /* CORE END */
 </script>
@@ -530,24 +682,24 @@ if(typeof module!=="undefined"&&module.exports){
 "use strict";
 var KEY="small-business-starter-books-v1";
 var CHECK_ITEMS=[
-  ["sales","سجّلت كل مبيعات الشهر (نقدي وآجل) وراجعت فواتيرها"],
-  ["purchases","سجّلت كل المشتريات ومطابقتها مع فواتير الموردين"],
-  ["expenses","سجّلت الإيجار والرواتب والمرافق وكل المصروفات"],
+  ["sales","سجلت كل مبيعات الشهر (نقدي وآجل) وراجعت فواتيرها"],
+  ["purchases","سجلت كل المشتريات ومطابقتها مع فواتير الموردين"],
+  ["expenses","سجلت الإيجار والرواتب والمرافق وكل المصروفات"],
   ["cash","عددت النقدية بالخزنة وطابقتها مع رصيد حساب النقدية"],
   ["bank","راجعت كشف البنك وطابقت رصيده مع حساب البنك"],
   ["ar","راجعت أرصدة العملاء وتابعت المتأخرات"],
   ["ap","راجعت أرصدة الموردين ومواعيد السداد القادمة"],
   ["stock","جردت المخزون فعليًا وقارنته بالدفاتر"],
-  ["drawings","سجّلت مسحوبات وإيداعات المالك منفصلة عن مصروفات النشاط"],
+  ["drawings","سجلت مسحوبات وإيداعات المالك منفصلة عن مصروفات النشاط"],
   ["tb","راجعت ميزان المراجعة وتأكدت أن الفرق صفر"],
-  ["pl","راجعت ملخّص الأرباح والخسائر وفهمت أسباب النتيجة"],
-  ["backup","صدّرت نسخة CSV احتياطية وحفظتها في مكان آمن"]
+  ["pl","راجعت ملخص الأرباح والخسائر وفهمت أسباب النتيجة"],
+  ["backup","صدرت نسخة CSV احتياطية وحفظتها في مكان آمن"]
 ];
 var state=load();
 var editingCode=null;
 function load(){
-  try{var raw=localStorage.getItem(KEY);if(raw){var s=JSON.parse(raw);if(s&&s.accounts&&s.entries)return s;}}catch(e){}
-  return seedState();
+  try{var raw=localStorage.getItem(KEY);if(raw){var s=migrateState(JSON.parse(raw));if(s)return s;}}catch(e){}
+  return emptyState();
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 function $(id){return document.getElementById(id);}
@@ -561,11 +713,14 @@ function accountOptions(selected,filterType){
   }).join("");
 }
 function render(){
-  save();renderKpis();renderChecks();renderCharts();renderJournal();renderAccounts();renderLedger();renderReports();renderChecklist();refreshSelects();
+  save();
+  $("modeBar").textContent=state.mode==="sample"?"وضع SAMPLE التجريبي — امسح وابدأ ببياناتك":state.mode==="empty"?"بداية فارغة لبياناتك الفعلية":"بياناتك الفعلية محفوظة محليا";
+  renderKpis();renderAudit();renderLocked();renderChecks();renderCharts();renderJournal();renderAccounts();renderLedger();renderReports();renderChecklist();refreshSelects();
 }
 function refreshSelects(){
   var exp=$("qExpense");var cur=exp.value;
   exp.innerHTML=accountOptions(cur||"5500","expense");
+  var oa=$("oAccount");if(oa){var oc=oa.value;oa.innerHTML=accountOptions(oc||"1000");updateOpeningBar();}
   var led=$("ledgerAccount");var lc=led.value;
   led.innerHTML=accountOptions(lc||"1000");
   document.querySelectorAll(".j-account").forEach(function(sel){var v=sel.value;sel.innerHTML=accountOptions(v);});
@@ -627,10 +782,11 @@ function renderCharts(){
   $("bsLegend").innerHTML='<span><i class="dot" style="background:#123f36"></i>حقوق ملكية + نتيجة الفترة: '+fmt(bs.totalEquity+bs.retainedProfit)+'</span><span><i class="dot" style="background:#b42318"></i>التزامات: '+fmt(bs.totalLiabilities)+"</span>";
 }
 function filteredEntries(){
-  var q=$("fSearch").value.trim().toLowerCase(),src=$("fSource").value,from=$("fFrom").value,to=$("fTo").value;
+  var q=$("fSearch").value.trim().toLowerCase(),src=$("fSource").value,from=$("fFrom").value,to=$("fTo").value,fst=$("fStatus").value;
   var map={};state.accounts.forEach(function(a){map[a.code]=a.name;});
   return state.entries.filter(function(e){
     if(src&&e.source!==src)return false;
+    if(fst&&(e.status||"posted")!==fst)return false;
     if(from&&e.date<from)return false;
     if(to&&e.date>to)return false;
     if(q){var hay=(e.desc+" "+(e.ref||"")+" "+e.lines.map(function(l){return l.account+" "+(map[l.account]||"");}).join(" ")).toLowerCase();if(hay.indexOf(q)<0)return false;}
@@ -639,14 +795,17 @@ function filteredEntries(){
 }
 function renderJournal(){
   var map={};state.accounts.forEach(function(a){map[a.code]=a.name;});
-  var srcLabel={quick:"إدخال سريع",manual:"يدوي",sample:"SAMPLE",import:"CSV"};
+  var srcLabel={quick:"ادخال سريع",manual:"يدوي",sample:"SAMPLE",import:"استيراد",reversal:"عكسي"};var stLabel={draft:"مسودة",posted:"مرحل",reversed:"معكوس"};
   var rows="";var td=0,tc=0;
   filteredEntries().forEach(function(e){
     e.lines.forEach(function(l,i){
       td+=l.debit||0;tc+=l.credit||0;
       rows+="<tr>"+(i===0?'<td rowspan="'+e.lines.length+'">'+esc(e.date)+"</td><td rowspan=\""+e.lines.length+'">'+esc(e.ref||"—")+"</td><td rowspan=\""+e.lines.length+'">'+esc(e.desc)+"</td>":"")
         +"<td>"+esc(l.account)+" — "+esc(map[l.account]||"غير معروف")+'</td><td class="num">'+(l.debit?fmt(l.debit):"—")+'</td><td class="num">'+(l.credit?fmt(l.credit):"—")+"</td>"
-        +(i===0?'<td rowspan="'+e.lines.length+'"><span class="pill'+(e.source==="sample"?" gold":"")+'">'+esc(srcLabel[e.source]||e.source)+'</span></td><td rowspan="'+e.lines.length+'" class="no-print"><button class="btn small danger" type="button" data-del-entry="'+esc(e.id)+'">حذف</button></td>':"")
+        +(i===0?'<td rowspan="'+e.lines.length+'"><span class="pill'+(e.source==="sample"?" gold":"")+'">'+esc(srcLabel[e.source]||e.source)+'</span> <span class="pill">'+esc(stLabel[e.status||"posted"])+'</span></td><td rowspan="'+e.lines.length+'" class="no-print">'
+        +((e.status||"posted")==="draft"?'<button class="btn small" type="button" data-post-entry="'+esc(e.id)+'">ترحيل</button> <button class="btn small danger" type="button" data-del-entry="'+esc(e.id)+'">حذف مسودة</button>'
+          :(e.reversedBy?"":'<button class="btn small light" type="button" data-reverse-entry="'+esc(e.id)+'">عكس القيد</button>'))
+        +'</td>':"")
         +"</tr>";
     });
   });
@@ -654,9 +813,24 @@ function renderJournal(){
   document.querySelector("#journalTable tfoot").innerHTML='<tr><td colspan="4">إجمالي المعروض</td><td class="num">'+fmt(td)+'</td><td class="num">'+fmt(tc)+'</td><td colspan="2">الفرق '+fmt(round2(td-tc))+"</td></tr>";
   document.querySelectorAll("[data-del-entry]").forEach(function(btn){
     btn.addEventListener("click",function(){
-      if(!confirm("حذف هذا القيد نهائيًا؟"))return;
+      if(!confirm("حذف هذه المسودة نهائيا؟"))return;
       state.entries=state.entries.filter(function(e){return e.id!==btn.getAttribute("data-del-entry");});
-      render();showMsg("journalMsg","تم حذف القيد وإعادة حساب التقارير.",true);
+      audit(state,"حذف مسودة",btn.getAttribute("data-del-entry"));render();showMsg("journalMsg","تم حذف المسودة.",true);
+    });
+  });
+  document.querySelectorAll("[data-post-entry]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var e=state.entries.filter(function(x){return x.id===btn.getAttribute("data-post-entry");})[0];if(!e)return;
+      e.status="posted";var v=validateEntry(state,e);
+      if(!v.ok){e.status="draft";showMsg("journalMsg",v.errors.join("؛ "),false);return;}
+      audit(state,"ترحيل قيد",e.ref||e.id);render();showMsg("journalMsg","تم ترحيل القيد ودخل التقارير.",true);
+    });
+  });
+  document.querySelectorAll("[data-reverse-entry]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var reason=prompt("سبب عكس القيد (مطلوب ويسجل في التدقيق):");if(!reason)return;
+      try{var rev=reverseEntry(state,btn.getAttribute("data-reverse-entry"),today(),reason);render();showMsg("journalMsg","تم انشاء القيد العكسي "+rev.ref+".",true);}
+      catch(err){showMsg("journalMsg",err.message,false);}
     });
   });
 }
@@ -694,7 +868,7 @@ function renderLedger(){
   $("ledgerTitle").textContent="حركة الحساب: "+code+(acc?" — "+acc.name:"");
   var running=acc?round2((acc.openingDebit||0)-(acc.openingCredit||0)):0;
   var rows='<tr><td>—</td><td>رصيد افتتاحي</td><td class="num">'+fmt(acc?acc.openingDebit:0)+'</td><td class="num">'+fmt(acc?acc.openingCredit:0)+'</td><td class="num">'+fmt(running)+"</td></tr>";
-  state.entries.slice().sort(function(a,b){return a.date<b.date?-1:1;}).forEach(function(e){
+  state.entries.filter(countsInBooks).slice().sort(function(a,b){return a.date<b.date?-1:1;}).forEach(function(e){
     e.lines.forEach(function(l){
       if(l.account!==code)return;
       running=round2(running+(l.debit||0)-(l.credit||0));
@@ -711,12 +885,12 @@ function renderLedger(){
 function stRows(items){return items.map(function(i){return '<div class="st-row"><span>'+esc(i.name)+'</span><span class="num">'+fmt(i.amount)+"</span></div>";}).join("");}
 function renderReports(){
   var pl=profitLoss(state),bs=balanceSheet(state),ar=arApSummary(state),cash=cashSummary(state);
-  $("plBox").innerHTML="<h3>ملخّص الأرباح والخسائر</h3>"+stRows(pl.revenue)
+  $("plBox").innerHTML="<h3>ملخص الأرباح والخسائر</h3>"+stRows(pl.revenue)
     +'<div class="st-row total"><span>إجمالي الإيرادات</span><span class="num">'+fmt(pl.totalRevenue)+"</span></div>"
     +stRows(pl.expenses)
     +'<div class="st-row total"><span>إجمالي المصروفات</span><span class="num">'+fmt(pl.totalExpenses)+"</span></div>"
     +'<div class="st-row total"><span>'+(pl.netProfit>=0?"صافي ربح الفترة":"صافي خسارة الفترة")+'</span><span class="num">'+fmt(pl.netProfit)+"</span></div>";
-  $("bsBox").innerHTML="<h3>ملخّص المركز المالي</h3>"+stRows(bs.assets)
+  $("bsBox").innerHTML="<h3>ملخص المركز المالي</h3>"+stRows(bs.assets)
     +'<div class="st-row total"><span>إجمالي الأصول</span><span class="num">'+fmt(bs.totalAssets)+"</span></div>"
     +stRows(bs.liabilities)+stRows(bs.equity)
     +'<div class="st-row"><span>نتيجة الفترة (ربح/خسارة)</span><span class="num">'+fmt(bs.retainedProfit)+"</span></div>"
@@ -785,10 +959,10 @@ $("quickForm").addEventListener("submit",function(ev){
   ev.preventDefault();
   try{
     var e=buildQuickEntry({type:$("qType").value,date:$("qDate").value,amount:parseFloat($("qAmount").value),cashAccount:$("qCash").value,expenseAccount:$("qExpense").value,desc:$("qDesc").value,
-      ref:"Q-"+String(state.entries.length+1).padStart(3,"0")});
+      ref:"Q-"+String(state.entries.length+1).padStart(3,"0")});e.status=$("qStatus").value;
     var v=validateEntry(state,e);
     if(!v.ok)throw new Error(v.errors.join("؛ "));
-    state.entries.push(e);render();
+    state.entries.push(e);if(state.mode==="empty")state.mode="real";audit(state,e.status==="draft"?"مسودة سريعة":"قيد سريع مرحل",e.ref);render();
     showMsg("quickMsg","تم حفظ العملية كقيد متوازن برقم "+e.ref+" وتحديث كل التقارير.",true);
     $("qAmount").value="";$("qDesc").value="";updateQuickPreview();
   }catch(err){showMsg("quickMsg",err.message,false);}
@@ -796,15 +970,15 @@ $("quickForm").addEventListener("submit",function(ev){
 $("addLineBtn").addEventListener("click",function(){addJournalLine();updateJournalBalance();});
 $("journalForm").addEventListener("submit",function(ev){
   ev.preventDefault();
-  var e={id:"m"+Date.now(),date:$("jDate").value,ref:$("jRef").value.trim()||("JV-"+String(state.entries.length+1).padStart(3,"0")),desc:$("jDesc").value.trim(),source:"manual",lines:journalFormLines()};
+  var e={id:"m"+Date.now(),date:$("jDate").value,ref:$("jRef").value.trim()||("JV-"+String(state.entries.length+1).padStart(3,"0")),desc:$("jDesc").value.trim(),source:"manual",status:$("jStatus").value,lines:journalFormLines()};
   var v=validateEntry(state,e);
   if(!v.ok){showMsg("journalMsg",v.errors.join("؛ "),false);return;}
-  e.lines=v.lines;state.entries.push(e);render();
+  e.lines=v.lines;state.entries.push(e);if(state.mode==="empty")state.mode="real";audit(state,e.status==="draft"?"مسودة يدوية":"قيد يدوي مرحل",e.ref);render();
   showMsg("journalMsg","تم حفظ القيد "+e.ref+" — مدين = دائن = "+fmt(v.totals.debit)+".",true);
   $("jDesc").value="";$("jRef").value="";
   $("jLines").innerHTML="";addJournalLine("1000");addJournalLine("4000");updateJournalBalance();
 });
-["fSearch","fSource","fFrom","fTo"].forEach(function(id){$(id).addEventListener("input",renderJournal);});
+["fSearch","fSource","fFrom","fTo","fStatus"].forEach(function(id){$(id).addEventListener("input",renderJournal);});
 $("ledgerAccount").addEventListener("change",renderLedger);
 $("tbMode").addEventListener("change",renderLedger);
 $("accountForm").addEventListener("submit",function(ev){
@@ -832,24 +1006,150 @@ $("exportBtn").addEventListener("click",function(){
   setTimeout(function(){URL.revokeObjectURL(a.href);},500);
   showMsg("dataMsg","تم تصدير "+state.entries.length+" قيدًا إلى CSV.",true);
 });
-$("importFile").addEventListener("change",function(ev){
+function downloadBlob(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},500);}
+function updateOpeningBar(){
+  var d=0,c=0;state.accounts.forEach(function(a){d+=a.openingDebit||0;c+=a.openingCredit||0;});
+  var el=$("openingBar");if(el)el.innerHTML="<span>افتتاحي مدين: <b class='num'>"+fmt(d)+"</b></span><span>افتتاحي دائن: <b class='num'>"+fmt(c)+"</b></span><span>الفرق: <b class='num'>"+fmt(round2(d-c))+"</b> "+(round2(d-c)===0?"— متوازن ✓":"— اكمل الارصدة حتى صفر")+"</span>";
+}
+function renderAudit(){
+  var tb=document.querySelector("#auditTable tbody");if(!tb)return;
+  tb.innerHTML=(state.auditLog||[]).slice(0,50).map(function(x){return "<tr><td>"+esc(String(x.at).slice(0,16).replace("T"," "))+"</td><td>"+esc(x.event)+"</td><td>"+esc(x.detail)+"</td></tr>";}).join("")||'<tr><td colspan="3">لا ملحوظات بعد.</td></tr>';
+}
+function renderLocked(){
+  var el=$("lockedList");if(el)el.textContent=state.lockedMonths&&state.lockedMonths.length?"الشهور المقفلة: "+state.lockedMonths.join("، "):"لا شهور مقفلة حاليا.";
+}
+$("openingForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var code=$("oAccount").value,amt=round2(parseFloat($("oAmount").value)||0);
+  var a=state.accounts.filter(function(x){return x.code===code;})[0];if(!a||amt<0)return;
+  if($("oSide").value==="debit"){a.openingDebit=amt;a.openingCredit=0;}else{a.openingCredit=amt;a.openingDebit=0;}
+  audit(state,"رصيد افتتاحي",code+" "+$("oSide").value+" "+amt+" "+$("oNote").value);
+  if(state.mode==="empty")state.mode="real";
+  render();showMsg("openingMsg","تم تطبيق رصيد "+code+" الافتتاحي. راجع فرق الافتتاحي.",true);
+});
+$("lockBtn").addEventListener("click",function(){
+  var m=$("lockMonth").value;if(!m){showMsg("lockMsg","اختر الشهر اولا.",false);return;}
+  if(state.lockedMonths.indexOf(m)<0)state.lockedMonths.push(m);
+  audit(state,"قفل شهر",m);render();showMsg("lockMsg","تم قفل شهر "+m+".",true);
+});
+$("unlockBtn").addEventListener("click",function(){
+  var m=$("lockMonth").value;if(!m){showMsg("lockMsg","اختر الشهر اولا.",false);return;}
+  state.lockedMonths=state.lockedMonths.filter(function(x){return x!==m;});
+  audit(state,"فك قفل شهر",m);render();showMsg("lockMsg","تم فك قفل شهر "+m+" وسجل في التدقيق.",true);
+});
+$("exportXlsBtn").addEventListener("click",function(){
+  downloadBlob(new Blob(["\ufeff"+buildSpreadsheetML(state)],{type:"application/vnd.ms-excel;charset=utf-8"}),"small-business-starter-books-report.xls");
+  showMsg("dataMsg","تم تصدير تقرير Excel منسق محليا من 6 شيتات.",true);
+});
+$("backupBtn").addEventListener("click",function(){
+  downloadBlob(new Blob([JSON.stringify(makeBackup(state),null,2)],{type:"application/json"}),"small-business-starter-books-backup.json");
+  showMsg("dataMsg","تم تنزيل نسخة JSON الاحتياطية. احفظها خارج المتصفح.",true);
+});
+$("restoreFile").addEventListener("change",function(ev){
   var file=ev.target.files[0];if(!file)return;
   file.text().then(function(text){
-    try{
-      var result=importCSV(state,text);
-      result.accepted.forEach(function(e){state.entries.push(e);});
-      render();
-      var msg="تم استيراد "+result.accepted.length+" قيدًا متوازنًا.";
-      if(result.rejected.length)msg+=" رُفض "+result.rejected.length+" قيدًا: "+result.rejected.map(function(r){return r.ref+" ("+r.errors.join("، ")+")";}).join("؛ ");
-      showMsg("dataMsg",msg,result.rejected.length===0);
-    }catch(err){showMsg("dataMsg",err.message,false);}
+    try{state=restoreBackup(JSON.parse(text));audit(state,"استعادة نسخة JSON",file.name);resetAccountForm();render();showMsg("dataMsg","تمت استعادة النسخة بعد التحقق منها.",true);}
+    catch(err){showMsg("dataMsg","رفضت النسخة: "+err.message,false);}
     ev.target.value="";
   });
 });
-$("resetBtn").addEventListener("click",function(){
-  if(!confirm("استعادة بيانات SAMPLE التجريبية؟ ستفقد تعديلاتك الحالية على هذا الجهاز."))return;
-  state=seedState();resetAccountForm();render();
-  showMsg("dataMsg","تمت استعادة بيانات SAMPLE المتوازنة.",true);
+$("sampleBtn").addEventListener("click",function(){
+  if(!confirm("تحميل بيانات SAMPLE التجريبية؟ ستستبدل بياناتك الحالية على هذا الجهاز."))return;
+  state=seedState();resetAccountForm();render();showMsg("dataMsg","تم تحميل SAMPLE الاختيارية. امسحها قبل ادخال بياناتك الفعلية.",true);
+});
+$("wipeBtn").addEventListener("click",function(){
+  if(!confirm("مسح كل البيانات والبدء فارغا؟ خذ نسخة JSON اولا ان احتجتها."))return;
+  var typed=prompt('للتاكيد اكتب كلمة مسح بالضبط:');
+  if(typed!=="مسح"){showMsg("dataMsg","الغي المسح لان كلمة التاكيد غير صحيحة.",false);return;}
+  state=emptyState();resetAccountForm();render();showMsg("dataMsg","تم مسح كل البيانات. البداية فارغة بدليل حسابات جاهز.",true);
+});
+var pendingImport=null;
+function showImportPreview(result,name){
+  pendingImport=result;
+  var html="<h3>معاينة الاستيراد: "+esc(name)+"</h3><p>قيود صالحة: <b>"+result.accepted.length+"</b> · اخطاء: <b>"+result.rejected.length+"</b>. لا يطبق شيء قبل التاكيد.</p>";
+  if(result.accepted.length)html+='<div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>المرجع</th><th>البيان</th><th>الحالة</th><th>المبلغ</th></tr></thead><tbody>'
+    +result.accepted.slice(0,30).map(function(e){return "<tr><td>"+esc(e.date)+"</td><td>"+esc(e.ref||"—")+"</td><td>"+esc(e.desc)+"</td><td>"+esc(e.status==="posted"?"مرحل":"مسودة")+'</td><td class="num">'+fmt(entryTotals(e).debit)+"</td></tr>";}).join("")+"</tbody></table></div>";
+  if(result.rejected.length)html+='<div class="note" style="margin-top:10px"><strong>اخطاء مرقمة بالصف:</strong><ul>'
+    +result.rejected.map(function(r){return "<li>صف "+r.row+": "+esc(r.errors.join("، "))+"</li>";}).join("")+"</ul></div>";
+  html+='<div class="actions"><button class="btn gold" type="button" id="applyImportBtn" '+(result.accepted.length?"":"disabled")+'>تطبيق الصالح فقط</button><button class="btn light" type="button" id="cancelImportBtn">الغاء</button></div>';
+  $("importPreview").innerHTML=html;
+  $("cancelImportBtn").addEventListener("click",function(){pendingImport=null;$("importPreview").innerHTML="";});
+  var apply=$("applyImportBtn");
+  if(apply)apply.addEventListener("click",function(){
+    pendingImport.accepted.forEach(function(e){state.entries.push(e);});
+    audit(state,"استيراد قيود",name+" — "+pendingImport.accepted.length+" قيد");
+    if(state.mode==="empty")state.mode="real";
+    var n=pendingImport.accepted.length;pendingImport=null;$("importPreview").innerHTML="";render();
+    showMsg("dataMsg","تم تطبيق "+n+" قيد صالح من المعاينة.",true);
+  });
+}
+function rowsFromSpreadsheetML(text){
+  var doc=new DOMParser().parseFromString(text,"text/xml");
+  var rows=[];
+  doc.querySelectorAll("Row").forEach(function(r){
+    var cells=[];r.querySelectorAll("Cell").forEach(function(c){var d=c.querySelector("Data");cells.push(d?d.textContent:"");});
+    if(cells.join("").trim())rows.push(cells);
+  });
+  return rows;
+}
+function unzipEntries(buf){
+  var dv=new DataView(buf),bytes=new Uint8Array(buf),entries={},eocd=-1;
+  for(var i=buf.byteLength-22;i>=0;i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}}
+  if(eocd<0)throw new Error("ملف xlsx غير صالح");
+  var count=dv.getUint16(eocd+10,true),off=dv.getUint32(eocd+16,true);
+  for(var n=0;n<count;n++){
+    if(dv.getUint32(off,true)!==0x02014b50)break;
+    var method=dv.getUint16(off+10,true),csize=dv.getUint32(off+20,true);
+    var nlen=dv.getUint16(off+28,true),elen=dv.getUint16(off+30,true),clen=dv.getUint16(off+32,true);
+    var lho=dv.getUint32(off+42,true);
+    var name=new TextDecoder().decode(bytes.slice(off+46,off+46+nlen));
+    var lnlen=dv.getUint16(lho+26,true),lelen=dv.getUint16(lho+28,true);
+    var start=lho+30+lnlen+lelen;
+    entries[name]={method:method,data:bytes.slice(start,start+csize)};
+    off+=46+nlen+elen+clen;
+  }
+  return entries;
+}
+function inflateEntry(entry){
+  if(entry.method===0)return Promise.resolve(entry.data.buffer);
+  if(entry.method!==8||typeof DecompressionStream==="undefined")return Promise.reject(new Error("المتصفح لا يدعم فك xlsx، استخدم CSV او xls"));
+  return new Response(new Blob([entry.data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer();
+}
+function sheetsFromXlsx(buf){
+  var entries=unzipEntries(buf);
+  var sharedP=entries["xl/sharedStrings.xml"]?inflateEntry(entries["xl/sharedStrings.xml"]).then(function(b){
+    var doc=new DOMParser().parseFromString(new TextDecoder().decode(b),"text/xml");
+    return Array.prototype.map.call(doc.querySelectorAll("si"),function(si){return si.textContent;});
+  }):Promise.resolve([]);
+  var sheetName=Object.keys(entries).filter(function(k){return /^xl\/worksheets\/sheet\d+\.xml$/.test(k);}).sort()[0];
+  if(!sheetName)throw new Error("لا شيت داخل ملف xlsx");
+  return Promise.all([sharedP,inflateEntry(entries[sheetName])]).then(function(parts){
+    var shared=parts[0],doc=new DOMParser().parseFromString(new TextDecoder().decode(parts[1]),"text/xml"),rows=[];
+    doc.querySelectorAll("row").forEach(function(r){
+      var cells=[];
+      r.querySelectorAll("c").forEach(function(c){
+        var ref=c.getAttribute("r")||"",col=0;
+        for(var i=0;i<ref.length&&/[A-Z]/.test(ref[i]);i++)col=col*26+(ref.charCodeAt(i)-64);
+        var v=c.querySelector("v"),is=c.querySelector("is"),val="";
+        if(c.getAttribute("t")==="s"&&v)val=shared[parseInt(v.textContent,10)]||"";
+        else if(is)val=is.textContent;else if(v)val=v.textContent;
+        cells[col-1]=val;
+      });
+      for(var j=0;j<cells.length;j++)if(cells[j]==null)cells[j]="";
+      if(cells.join("").trim())rows.push(cells);
+    });
+    return rows;
+  });
+}
+$("importFile").addEventListener("change",function(ev){
+  var file=ev.target.files[0];if(!file)return;
+  var done=function(rows){try{showImportPreview(importPreviewRows(state,rows),file.name);}catch(err){showMsg("dataMsg",err.message,false);}ev.target.value="";};
+  var fail=function(err){showMsg("dataMsg","تعذر قراءة الملف: "+err.message,false);ev.target.value="";};
+  if(/\.xlsx$/i.test(file.name))file.arrayBuffer().then(sheetsFromXlsx).then(done).catch(fail);
+  else file.text().then(function(text){
+    if(/<\?xml|<Workbook/i.test(text.slice(0,500)))done(rowsFromSpreadsheetML(text));
+    else done(parseCSV(text));
+  }).catch(fail);
 });
 $("printBtn").addEventListener("click",function(){window.print();});
 var resizeTimer=null;
@@ -861,203 +1161,7 @@ render();
 
 
 
-<!-- AHMED-EXCEL-EXPORT:START -->
-<script>
-(function(){
-"use strict";
-var APP_NAME="دفاتر بداية المشروع | Small Business Starter Books — أحمد عزت أحمد", COLOR="#0F766E";
-function arDigits(s){return String(s).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d)}).replace(/٫/g,".").replace(/٬/g,",");}
-function parseNum(raw){
-  if(raw==null) return null;
-  var s=arDigits(String(raw)).trim();
-  if(!s||s==="—"||s==="-"||s==="–") return null;
-  var pct=/[%٪]\s*$/.test(s); s=s.replace(/[%٪]\s*$/,"");
-  var neg=/^\(.*\)$/.test(s); s=s.replace(/^\(|\)$/g,"");
-  s=s.replace(/(EGP|ج\.?م\.?|جنيه|ر\.?س\.?|\$|€)/gi,"").replace(/,/g,"").trim();
-  if(!/^[+-]?\d+(\.\d+)?$/.test(s)) return null;
-  var n=parseFloat(s); if(neg)n=-Math.abs(n);
-  return {v:pct?n/100:n,pct:pct};
-}
-function txt(el){return el?el.textContent.replace(/\s+/g," ").trim():"";}
-function sheetName(name,used){
-  var n=(name||"تقرير").replace(/[\\\/\?\*\[\]:]/g," ").replace(/\s+/g," ").trim().slice(0,28)||"تقرير";
-  var base=n,i=2; while(used[n]){n=base.slice(0,25)+" "+(i++);} used[n]=1; return n;
-}
-function tableTitle(t,idx){
-  var cap=t.querySelector("caption"); if(cap&&txt(cap))return txt(cap);
-  var el=t;
-  for(var k=0;k<6&&el;k++){ el=el.parentElement; if(!el)break;
-    var h=el.querySelector(":scope > h1,:scope > h2,:scope > h3,:scope > h4");
-    if(h&&txt(h))return txt(h);
-    var prev=el.previousElementSibling;
-    if(prev&&/^H[1-4]$/.test(prev.tagName)&&txt(prev))return txt(prev);
-  }
-  return "جدول "+(idx+1);
-}
-function collectSheets(){
-  var sheets=[],used={};
-  var kpis=[];
-  document.querySelectorAll(".kpi,.kpi-card,[class*='kpi-'],.stat,.stat-card").forEach(function(k){
-    var lab=k.querySelector(".kpi-label,.label,small,h3,h4,p"),val=k.querySelector(".kpi-value,.value,strong,b,h2");
-    var l=txt(lab),v=txt(val);
-    if(l&&v&&l!==v&&kpis.length<40&&!kpis.some(function(x){return x[0]===l&&x[1]===v}))kpis.push([l,v]);
-  });
-  if(kpis.length)sheets.push({name:sheetName("ملخص Summary",used),headers:["المؤشر Indicator","القيمة Value"],rows:kpis,totalRow:-1});
-  document.querySelectorAll("table").forEach(function(t,idx){
-    var headCells=t.querySelectorAll("thead th");
-    var headers=[].map.call(headCells,txt);
-    var rows=[];
-    t.querySelectorAll("tbody tr").forEach(function(tr){
-      var cells=[].map.call(tr.querySelectorAll("td,th"),function(td){
-        var inp=td.querySelector("input,select,textarea");
-        return inp?String(inp.value).trim():txt(td);
-      });
-      if(cells.some(function(c){return c!==""}))rows.push(cells);
-    });
-    var foot=t.querySelectorAll("tfoot tr"),totalRow=-1;
-    foot.forEach(function(tr){
-      var cells=[].map.call(tr.querySelectorAll("td,th"),txt);
-      if(cells.some(function(c){return c!==""})){rows.push(cells);totalRow=rows.length-1;}
-    });
-    if(totalRow<0&&rows.length){
-      var last=rows[rows.length-1].join(" ");
-      if(/إجمالي|المجموع|total/i.test(last))totalRow=rows.length-1;
-    }
-    if(!headers.length&&rows.length){headers=rows[0].map(function(_,i){return "عمود "+(i+1)});}
-    if(rows.length&&headers.length)
-      sheets.push({name:sheetName(tableTitle(t,idx),used),headers:headers,rows:rows,totalRow:totalRow});
-  });
-  return sheets;
-}
-function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function buildXml(sheets,dateStr){
-  var c=COLOR.replace("#","");
-  var out='<?xml version="1.0" encoding="UTF-8"?>\n<?mso-application progid="Excel.Sheet"?>\n<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">';
-  out+='<Styles>'
-    +'<Style ss:ID="title"><Font ss:Bold="1" ss:Size="14" ss:Color="#FFFFFF"/><Interior ss:Color="#'+c+'" ss:Pattern="Solid"/><Alignment ss:Horizontal="Center" ss:Vertical="Center"/></Style>'
-    +'<Style ss:ID="sub"><Font ss:Italic="1" ss:Size="10" ss:Color="#555555"/><Alignment ss:Horizontal="Center"/></Style>'
-    +'<Style ss:ID="head"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#'+c+'" ss:Pattern="Solid"/><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style>'
-    +'<Style ss:ID="band"><Interior ss:Color="#EEF4F2" ss:Pattern="Solid"/></Style>'
-    +'<Style ss:ID="tot"><Font ss:Bold="1"/><Interior ss:Color="#FDE9C8" ss:Pattern="Solid"/></Style>'
-    +'<Style ss:ID="num"><NumberFormat ss:Format="#,##0.00"/></Style>'
-    +'<Style ss:ID="numb"><NumberFormat ss:Format="#,##0.00"/><Interior ss:Color="#EEF4F2" ss:Pattern="Solid"/></Style>'
-    +'<Style ss:ID="pct"><NumberFormat ss:Format="0.0%"/></Style>'
-    +'<Style ss:ID="pctb"><NumberFormat ss:Format="0.0%"/><Interior ss:Color="#EEF4F2" ss:Pattern="Solid"/></Style>'
-    +'</Styles>';
-  sheets.forEach(function(sh){
-    var cols=sh.headers.length;
-    out+='<Worksheet ss:Name="'+esc(sh.name)+'"><Table>';
-    for(var i=0;i<cols;i++){
-      var w=Math.max(sh.headers[i].length,12);
-      sh.rows.forEach(function(r){w=Math.max(w,Math.min(String(r[i]||"").length,42));});
-      out+='<Column ss:Width="'+(w*7.5)+'"/>';
-    }
-    out+='<Row ss:Height="26"><Cell ss:MergeAcross="'+(cols-1)+'" ss:StyleID="title"><Data ss:Type="String">'+esc(APP_NAME+" — "+sh.name)+'</Data></Cell></Row>';
-    out+='<Row><Cell ss:MergeAcross="'+(cols-1)+'" ss:StyleID="sub"><Data ss:Type="String">'+esc(dateStr+" | بيانات تجريبية SAMPLE — Ahmed Ezzat Ahmed")+'</Data></Cell></Row>';
-    out+='<Row ss:Height="30">'+sh.headers.map(function(h){return '<Cell ss:StyleID="head"><Data ss:Type="String">'+esc(h)+'</Data></Cell>'}).join("")+'</Row>';
-    sh.rows.forEach(function(r,ri){
-      var isTot=ri===sh.totalRow,band=ri%2===1;
-      out+='<Row>'+sh.headers.map(function(_,ci){
-        var v=r[ci]==null?"":r[ci],p=parseNum(v);
-        if(p)return '<Cell ss:StyleID="'+(isTot?"tot":(p.pct?(band?"pctb":"pct"):(band?"numb":"num")))+'"><Data ss:Type="Number">'+p.v+'</Data></Cell>';
-        return '<Cell'+(isTot?' ss:StyleID="tot"':(band?' ss:StyleID="band"':""))+'><Data ss:Type="String">'+esc(v)+'</Data></Cell>';
-      }).join("")+'</Row>';
-    });
-    out+='</Table><WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><PageSetup><Layout ss:Orientation="Landscape" ss:FitToPage="1"/><PageMargins ss:Top="0.4" ss:Bottom="0.4" ss:Left="0.3" ss:Right="0.3"/></PageSetup><Print><FitWidth>1</FitWidth><FitHeight>0</FitHeight></Print><FreezePanes/><FrozenNoSplit/><SplitHorizontal>3</SplitHorizontal><TopRowBottomPane>3</TopRowBottomPane><ActivePane>2</ActivePane></WorksheetOptions></Worksheet>';
-  });
-  return out+'</Workbook>';
-}
-function download(blob,name){
-  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
-  document.body.appendChild(a);a.click();
-  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);
-}
-function fileBase(){return APP_NAME.replace(/[\\\/:*?"<>|]/g,"").slice(0,40).trim().replace(/\s+/g,"-")+"-"+new Date().toISOString().slice(0,10);}
-function exportXml(sheets){
-  var xml=buildXml(sheets,new Date().toLocaleDateString("ar-EG"));
-  download(new Blob(["\ufeff"+xml],{type:"application/vnd.ms-excel;charset=utf-8"}),fileBase()+".xls");
-}
-function loadExcelJS(){
-  return new Promise(function(res,rej){
-    if(window.ExcelJS)return res(window.ExcelJS);
-    var s=document.createElement("script");
-    s.src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js";
-    s.onload=function(){window.ExcelJS?res(window.ExcelJS):rej(new Error("no ExcelJS"));};
-    s.onerror=rej;document.head.appendChild(s);
-  });
-}
-function exportXlsx(sheets){
-  return loadExcelJS().then(function(ExcelJS){
-    var wb=new ExcelJS.Workbook();wb.creator="Ahmed Ezzat Ahmed";wb.created=new Date();
-    var argb="FF"+COLOR.replace("#","");
-    sheets.forEach(function(sh){
-      var ws=wb.addWorksheet(sh.name,{views:[{rightToLeft:true,state:"frozen",ySplit:3}]});
-      var cols=sh.headers.length;
-      ws.mergeCells(1,1,1,cols);
-      var t=ws.getCell(1,1);t.value=APP_NAME+" — "+sh.name;
-      t.font={bold:true,size:14,color:{argb:"FFFFFFFF"}};t.fill={type:"pattern",pattern:"solid",fgColor:{argb:argb}};
-      t.alignment={horizontal:"center",vertical:"center"};ws.getRow(1).height=28;
-      ws.mergeCells(2,1,2,cols);
-      var s=ws.getCell(2,1);s.value=new Date().toLocaleDateString("ar-EG")+" | بيانات تجريبية SAMPLE — Ahmed Ezzat Ahmed";
-      s.font={italic:true,size:10,color:{argb:"FF555555"}};s.alignment={horizontal:"center"};
-      sh.headers.forEach(function(h,i){
-        var c=ws.getCell(3,i+1);c.value=h;
-        c.font={bold:true,color:{argb:"FFFFFFFF"}};c.fill={type:"pattern",pattern:"solid",fgColor:{argb:argb}};
-        c.alignment={horizontal:"center",vertical:"center",wrapText:true};
-        c.border={bottom:{style:"medium"}};
-      });
-      ws.getRow(3).height=32;
-      sh.rows.forEach(function(r,ri){
-        var isTot=ri===sh.totalRow,band=ri%2===1;
-        sh.headers.forEach(function(_,ci){
-          var c=ws.getCell(ri+4,ci+1),v=r[ci]==null?"":r[ci],p=parseNum(v);
-          if(p){c.value=p.v;c.numFmt=p.pct?"0.0%":"#,##0.00";}
-          else c.value=v;
-          c.border={top:{style:"thin",color:{argb:"FFD9E2DE"}},bottom:{style:"thin",color:{argb:"FFD9E2DE"}},left:{style:"thin",color:{argb:"FFD9E2DE"}},right:{style:"thin",color:{argb:"FFD9E2DE"}}};
-          if(isTot){c.font={bold:true};c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFFDE9C8"}};}
-          else if(band)c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFEEF4F2"}};
-        });
-      });
-      ws.columns=sh.headers.map(function(h,i){
-        var w=Math.max(h.length,12);
-        sh.rows.forEach(function(r){w=Math.max(w,Math.min(String(r[i]||"").length,42));});
-        return {width:w+2};
-      });
-      ws.autoFilter={from:{row:3,column:1},to:{row:3+sh.rows.length,column:cols}};
-      ws.pageSetup={orientation:"landscape",fitToPage:true,fitToWidth:1,fitToHeight:0,paperSize:9};
-      ws.printTitleRows="1:3";
-    });
-    return wb.xlsx.writeBuffer();
-  }).then(function(buf){
-    download(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),fileBase()+".xlsx");
-  });
-}
-function doExport(btn){
-  var sheets=collectSheets();
-  if(!sheets.length){alert("لا توجد جداول للتصدير حاليًا | No tables to export");return;}
-  var old=btn.textContent;btn.disabled=true;btn.textContent="⏳ جارٍ إنشاء Excel…";
-  exportXlsx(sheets).catch(function(){exportXml(sheets);}).finally(function(){btn.disabled=false;btn.textContent=old;});
-}
-function init(){
-  if(document.getElementById("ahmedExcelExportBtn"))return;
-  var btn=document.createElement("button");
-  btn.id="ahmedExcelExportBtn";btn.type="button";
-  btn.textContent="📊 تصدير تقرير Excel";
-  btn.title="Export formatted Excel report";
-  btn.style.cssText="background:"+COLOR+";color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:44px;box-shadow:0 2px 8px rgba(0,0,0,.18)";
-  btn.addEventListener("click",function(){doExport(btn);});
-  var anchor=document.querySelector("#exportBtn,#btn-export,#btn-export-data,#btn-export-payroll,#printBtn,#btn-print");
-  if(anchor&&anchor.parentElement){anchor.parentElement.insertBefore(btn,anchor);}
-  else{
-    btn.style.cssText+=";position:fixed;bottom:16px;inset-inline-end:16px;z-index:9999";
-    document.body.appendChild(btn);
-  }
-}
-window.__ahmedExcelExport={parseNum:parseNum,collectSheets:collectSheets,buildXml:buildXml,doExport:doExport};
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
-})();
-</script>
-<!-- AHMED-EXCEL-EXPORT:END -->
+
 
 </body>
 </html>
