@@ -140,6 +140,14 @@ footer{color:var(--muted);text-align:center;padding:26px 10px calc(30px + env(sa
   header.hero{box-shadow:none}section.card{box-shadow:none;break-inside:avoid}
   .table-wrap{overflow:visible}table{min-width:0;font-size:.85rem}
 }
+
+/* Visual polish 2026-12-27: focus, tabular KPI, small text, motion */
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.kpi .v,.kpi .value,td.num,.num{font-variant-numeric:tabular-nums}
+.kpi{min-width:0}.kpi .v,.kpi .value{overflow-wrap:anywhere}
+.kpi .s,.kpi .n,.kpi .hint,.pill,.badge{font-size:13px}
+@media (pointer:coarse){button,.btn,input,select{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
