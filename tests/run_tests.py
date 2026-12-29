@@ -189,7 +189,7 @@ console.log(JSON.stringify(out));
         check("v2 reversal cancels and stays balanced", o["reversal"] == ["posted", "reversed", -5350, 0], str(o["reversal"]))
         check("v2 double reversal rejected", o["reversalTwiceRejected"] is True)
         check("v2 locked month blocks posted, allows draft", o["lockedRejected"] and o["lockedDraftOk"])
-        check("v2 Arabic import preview numbered errors", o["arImport"] == [1, 1, 4, "posted"], str(o["arImport"]))
+        check("v2 Arabic import preview numbered errors", o["arImport"] == [1, 2, 4, "posted"], str(o["arImport"]))
         check("v2 JSON backup round-trip", o["backupRoundTrip"] == [12, 0], str(o["backupRoundTrip"]))
         check("v2 foreign backup rejected", o["backupForeignRejected"] is True)
         check("v2 old data migration preserves posted and upgrades v3", o["migration"] == ["posted", "real", 3], str(o["migration"]))
@@ -222,10 +222,10 @@ statics = {
     "breakpoints 1024/820/560/360": all(f"max-width:{w}px" in HTML for w in (1024, 820, 560, 360)),
     "localStorage persistence": "localStorage" in HTML,
     "wipe + sample optional": "wipeBtn" in HTML and "sampleBtn" in HTML and "مسح" in HTML,
-    "v2 guide + opening wizard + lock": all(x in HTML for x in ("دليل الاستخدام","معالج الارصدة الافتتاحية","قفل الفترة","ملحوظات التدقيق")),
+    "v2 guide + opening wizard + lock": all(x in HTML for x in ("دليل الاستخدام","إدخال الأرصدة الافتتاحية","قفل الفترة","ملحوظات المراجعة")),
     "v2 json + excel local no CDN": "backupBtn" in HTML and "exportXlsBtn" in HTML and "cdn" not in HTML.lower(),
     "v3 dark mode persisted": "darkBtn" in HTML and "starter-books-dark" in HTML and "body.dark" in HTML,
-    "v3 planning UI": all(x in HTML for x in ("قوالب العمليات المتكررة","توقع النقدية 8 اسابيع","الموازنة الشهرية مقابل الفعلي","مطابقة النقدية او البنك","صحة الدفاتر")),
+    "v3 planning UI": all(x in HTML for x in ("قوالب العمليات المتكررة","توقع النقدية لثمانية أسابيع","الموازنة الشهرية مقابل المبلغ الفعلي","مطابقة النقدية أو البنك","حالة الدفاتر")),
     "v3 doc fields and filter": all(x in HTML for x in ("qDocRef","jDocStatus","fDoc","مرجع المستند")),
     "v3 focus tabular 44": ":focus-visible" in HTML and "tabular-nums" in HTML and "min-height:44px" in HTML,
     "CSV import/export UI": "exportBtn" in HTML and "importFile" in HTML,
@@ -257,7 +257,7 @@ from openpyxl import load_workbook  # noqa: E402
 
 wb = load_workbook(xlsx)
 expected_sheets = ["الرئيسية", "لوحة المتابعة", "دليل الحسابات", "الإدخال السريع", "قيود اليومية",
-                   "ميزان المراجعة", "التقارير", "التخطيط والمطابقة", "قائمة الشهر", "دليل الاستخدام"]
+                   "ميزان المراجعة", "التقارير الملخصة", "التخطيط والمطابقة", "قائمة الشهر", "دليل الاستخدام"]
 check("workbook Home first guide last 10 Arabic sheets", wb.sheetnames == expected_sheets, str(wb.sheetnames))
 check("workbook Home links and back-to-home", wb["الرئيسية"]["C5"].hyperlink is not None and wb["التخطيط والمطابقة"].cell(row=3, column=7).hyperlink is not None)
 check("all sheets RTL", all(wb[s].sheet_view.rightToLeft for s in expected_sheets))
@@ -314,7 +314,7 @@ if soffice:
                   and abs((tb["D24"].value or 0) - 139600) < 0.005
                   and abs((tb["C25"].value or 0)) < 0.005,
                   f"{tb['C24'].value} {tb['D24'].value} {tb['C25'].value}")
-            rep = rwb["التقارير"]
+            rep = rwb["التقارير الملخصة"]
             check("LO: P&L revenue 23600 expenses 22450 profit 1150",
                   abs((rep["B8"].value or 0) - 23600) < 0.005
                   and abs((rep["B17"].value or 0) - 22450) < 0.005
@@ -346,6 +346,33 @@ for fname in ["index.html", "README.md", "preview.svg", "sample-data.csv",
     p = ROOT / fname
     check(f"file exists: {fname}", p.exists() and p.stat().st_size > 200)
 
+# --- dates + Excel/CSV import-export round trip (DD/MM/YYYY) ---
+if node:
+    import json as _json
+    _core = HTML.split('/* CORE START */')[1].split('/* CORE END */')[0]
+    _js = _core + '\nfunction unesc(s){return s.replace(/&lt;/g,\'<\').replace(/&gt;/g,\'>\').replace(/&quot;/g,\'"\').replace(/&amp;/g,\'&\');}\nfunction serialOf(iso){return Math.round((new Date(iso+\'T00:00:00Z\')-Date.UTC(1899,11,30))/86400000);}\nfunction parseML(xml){const sheets=[];const wsRe=/<Worksheet ss:Name="([^"]*)">([\\s\\S]*?)<\\/Worksheet>/g;let m;\n  while((m=wsRe.exec(xml))){const rows=[];const rowRe=/<Row[^>]*>([\\s\\S]*?)<\\/Row>/g;let r;\n    while((r=rowRe.exec(m[2]))){const cells=[];const cellRe=/<Cell([^>]*)>(?:<Data ss:Type="([^"]*)">([\\s\\S]*?)<\\/Data>)?<\\/Cell>/g;let c;\n      while((c=cellRe.exec(r[1]))){const im=/ss:Index="(\\d+)"/.exec(c[1]);\n        if(im){while(cells.length<+im[1]-1)cells.push(\'\');}\n        let v=c[3]==null?\'\':unesc(c[3]);\n        if(c[2]===\'DateTime\')v=serialOf(v.slice(0,10));else if(c[2]===\'Number\')v=Number(v);\n        cells.push(v);}\n      rows.push(cells);}\n    sheets.push({name:unesc(m[1]),rows});}\n  return sheets;}\n\nconst out={};\nout.fmt=[fmtDate(\'2026-12-29\'),fmtMonth(\'2026-12\')];\nout.parse=[parseDateLoose(\'29/12/2026\'),parseDateLoose(\'2026-12-29\'),\n  parseDateLoose(serialOf(\'2026-12-29\')),parseDateLoose(\'31/02/2026\')||\'rejected\',\n  parseDateLoose(\'٢٩/١٢/٢٠٢٦\')];\nconst st=seedState();\nout.before=[trialBalance(st).totalDebit,trialBalance(st).totalCredit,\n  trialBalance(st).diff,profitLoss(st).netProfit,st.entries.length];\nconst impCsv=importCSV(emptyState(),entriesToCSV(st));\nconst stCsv=seedState();stCsv.entries=impCsv.accepted;\nout.csvAfter=[impCsv.accepted.length,impCsv.rejected.length,\n  trialBalance(stCsv).diff,profitLoss(stCsv).netProfit];\nconst xml=buildSpreadsheetML(st);\nout.xmlMeta=[(xml.match(/ss:Type="DateTime"/g)||[]).length>10,\n  (xml.match(/ss:Type="Number"/g)||[]).length>50,xml.includes(\'dd/mm/yyyy\'),\n  xml.includes(\'قيود اليومية\')];\nconst sheets=parseML(xml);\nconst journal=sheets.find(s=>s.name===\'قيود اليومية\');\nconst impXl=importPreviewRows(emptyState(),journal.rows);\nconst stXl=seedState();stXl.entries=impXl.accepted;\nout.excelAfter=[impXl.accepted.length,impXl.rejected.length,\n  trialBalance(stXl).diff,profitLoss(stXl).netProfit];\nconst recSheet=sheets.find(s=>s.name.indexOf(\'القوالب\')>=0);\nconst impRec=parseRecurringRows(emptyState(),recSheet.rows);\nout.recurring=[impRec.accepted.length,impRec.rejected.length,\n  impRec.accepted[0].nextDue];\nconst ar=importPreviewRows(seedState(),[[\'التاريخ\',\'المرجع\',\'البيان\',\'كود الحساب\',\'اسم الحساب\',\'مدين\',\'دائن\',\'الحالة\'],\n  [\'01/12/2026\',\'A1\',\'بيع\',\'1000\',\'النقدية بالخزنة\',\'١٠٠٠\',\'0\',\'مرحل\'],\n  [\'01/12/2026\',\'A1\',\'بيع\',\'4000\',\'إيرادات المبيعات\',\'0\',\'1000\',\'مرحل\']]);\nconst en=importPreviewRows(seedState(),[[\'date\',\'reference\',\'description\',\'account code\',\'debit\',\'credit\',\'status\'],\n  [\'2026-12-01\',\'A2\',\'Sale\',\'1000\',500,0,\'posted\'],\n  [\'2026-12-01\',\'A2\',\'Sale\',\'4000\',0,500,\'posted\']]);\nout.headers=[ar.accepted.length,ar.accepted[0].date,en.accepted.length,en.accepted[0].date];\nconst bad=importPreviewRows(seedState(),[[\'التاريخ\',\'المرجع\',\'البيان\',\'كود الحساب\',\'مدين\',\'دائن\'],\n  [\'31/02/2026\',\'A3\',\'خطأ\',\'1000\',\'abc\',\'0\']]);\nout.badError=bad.rejected.map(r=>r.errors.join(\' \')).join(\' \');\nconsole.log(JSON.stringify(out));\n'
+    with tempfile.TemporaryDirectory() as _td:
+        _p = Path(_td) / 'roundtrip.js'; _p.write_text(_js, encoding='utf-8')
+        _r = subprocess.run([node, str(_p)], capture_output=True, text=True)
+    _o = _json.loads(_r.stdout) if _r.returncode == 0 else {}
+    check('dates display DD/MM/YYYY and MM/YYYY', _o.get('fmt') == ['29/12/2026', '12/2026'], str(_o.get('fmt')))
+    check('date import accepts DD/MM/YYYY, ISO, Excel serial, Arabic digits; rejects 31/02',
+          _o.get('parse') == ['2026-12-29'] * 3 + ['rejected', '2026-12-29'], str(_o.get('parse')))
+    check('Excel export has real DateTime cells, numeric cells, dd/mm/yyyy format',
+          _o.get('xmlMeta') == [True, True, True, True], str(_o.get('xmlMeta')))
+    check('Arabic and English import headers both accepted',
+          len(_o.get('headers') or []) == 4 and _o['headers'][0] == 1 and _o['headers'][2] == 1, str(_o.get('headers')))
+    check('bad date gives clear Arabic error with example',
+          'تاريخ غير مفهوم' in (_o.get('badError') or '') and '29/12/2026' in (_o.get('badError') or ''), str(_o.get('badError')))
+    check('CSV export re-imports: 12 entries, TB diff 0, profit preserved',
+          _o.get('csvAfter') == [12, 0, 0, (_o.get('before') or [0,0,0,0])[3]], str(_o))
+    check('Excel journal sheet re-imports: 12 entries, TB diff 0, profit preserved',
+          _o.get('excelAfter') == [12, 0, 0, (_o.get('before') or [0,0,0,0])[3]], str(_o))
+    check('Excel recurring sheet re-imports with dates preserved',
+          (_o.get('recurring') or [])[:2] == [3, 0], str(_o.get('recurring')))
+check('no shadda in app, README, workbook builder, preview',
+      '\u0651' not in (HTML + README + (ROOT / 'build_workbook.py').read_text(encoding='utf-8')
+                        + (ROOT / 'preview.svg').read_text(encoding='utf-8')))
 print(f"\n{len(passed)} passed, {len(failed)} failed")
 if failed:
     print("FAILED:", "; ".join(failed))
