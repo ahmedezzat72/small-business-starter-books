@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build small-business-starter-books.xlsx — 7 Arabic RTL sheets.
+"""Build small-business-starter-books.xlsx — 10 Arabic RTL sheets, Home first and guide last.
 
 Yellow cells are inputs, blue cells are formulas. All data is fictional SAMPLE.
 Run: python3 build_workbook.py
@@ -122,11 +122,15 @@ def setup(ws, title, subtitle, widths):
     ws.row_dimensions[1].height = 30
     ws.merge_cells(f"A2:{last}2")
     c = ws["A2"]; c.value = subtitle; c.font = SUB_FONT; c.fill = TITLE_FILL; c.alignment = RIGHT
-    ws.merge_cells(f"A3:{last}3")
+    prev = get_column_letter(max(1, len(widths) - 1))
+    ws.merge_cells(f"A3:{prev}3")
     c = ws["A3"]
     c.value = "أصفر = إدخال يدوي · أزرق = معادلة لا تُكتب فوقها · كل البيانات خيالية SAMPLE — أداة تعلّم ومتابعة، ليست إقفالًا كاملًا ولا إقرارًا ضريبيًا ولا تدقيقًا."
     c.font = Font(name="Calibri", size=10, bold=True, color=DEEP)
     c.fill = PatternFill("solid", fgColor="F4ECD7"); c.alignment = RIGHT
+    home = ws.cell(row=3, column=len(widths), value="الرئيسية")
+    home.hyperlink = "#'الرئيسية'!A1"; home.font = Font(name="Calibri", size=11, bold=True, color="1D5FAE", underline="single")
+    home.alignment = CENTER
     return ws
 
 
@@ -152,11 +156,38 @@ def put(ws, row, col, value, *, fill=None, font=NORMAL, fmt=None, align=RIGHT):
 def build():
     wb = Workbook()
 
-    # ---------- 1) لوحة المتابعة ----------
+
+    # ---------- الرئيسية Home ----------
     ws = wb.active
-    ws.title = "لوحة المتابعة"
+    ws.title = "الرئيسية"
+    setup(ws, "دفاتر بداية المشروع — الرئيسية",
+          "الاصدار 3: قوالب متكررة وتوقع نقدية وموازنة ومطابقة وصحة دفاتر. اعداد احمد عزت احمد (محاسب) — SAMPLE اختياري وخيالي.",
+          [34, 58, 24])
+    header_row(ws, 4, ["الشيت", "يستخدم في ماذا", "رابط"])
+    home_rows = [
+        ("لوحة المتابعة", "مؤشرات وفحوص فرق صفري"),
+        ("دليل الحسابات", "حسابات وارصدة افتتاحية وحركة"),
+        ("الإدخال السريع", "عملية يومية تتحول الى قيد متوازن"),
+        ("قيود اليومية", "سطور القيود وفرق كل مرجع"),
+        ("ميزان المراجعة", "مدين ودائن وفرق صفري"),
+        ("التقارير", "ارباح وخسائر ومركز مالي وعملاء وموردون"),
+        ("التخطيط والمطابقة", "متكرر وتوقع 8 اسابيع وموازنة ومطابقة نقدية وبنك"),
+        ("قائمة الشهر", "خطوات مراجعة الشهر وحدود الاداة"),
+        ("دليل الاستخدام", "شرح البدء والعمل اليومي والحدود"),
+    ]
+    for i, (name, use) in enumerate(home_rows):
+        r = 5 + i
+        put(ws, r, 1, name, font=BOLD)
+        put(ws, r, 2, use)
+        c = put(ws, r, 3, "افتح الشيت", align=CENTER)
+        c.hyperlink = f"#'{name}'!A1"
+        c.font = Font(name="Calibri", size=11, bold=True, color="1D5FAE", underline="single")
+    ws.sheet_properties.tabColor = GOLD
+
+    # ---------- 1) لوحة المتابعة ----------
+    ws = wb.create_sheet("لوحة المتابعة")
     setup(ws, "دفاتر بداية المشروع — لوحة المتابعة",
-          "مؤشرات وفحوص فرق صفري محسوبة من دليل الحسابات وقيود اليومية. إعداد: أحمد عزت أحمد (محاسب) — بيانات SAMPLE اختيارية. الاصدار 2 — 2026-12-27.",
+          "مؤشرات وفحوص فرق صفري محسوبة من دليل الحسابات وقيود اليومية. إعداد: أحمد عزت أحمد (محاسب) — بيانات SAMPLE اختيارية. الاصدار 3 — 2026-12-29.",
           [34, 22, 34, 22])
     header_row(ws, 4, ["المؤشر", "القيمة (جنيه)", "فحص التوازن", "الفرق (يجب أن يكون صفرًا)"])
     acc = "'دليل الحسابات'"
@@ -383,6 +414,70 @@ def build():
     ws.freeze_panes = "A5"
     ws.sheet_properties.tabColor = DEEP2
 
+
+    # ---------- التخطيط والمطابقة v3 ----------
+    ws = wb.create_sheet("التخطيط والمطابقة")
+    setup(ws, "التخطيط والمطابقة — الاصدار 3",
+          "قوالب متكررة وتوقع نقدية 8 اسابيع وموازنة شهرية ومطابقة بنك. اصفر ادخال وازرق معادلات، وكلها SAMPLE.",
+          [30, 18, 18, 18, 18, 18, 22])
+    header_row(ws, 4, ["قالب متكرر SAMPLE", "المبلغ", "التكرار", "الموعد التالي", "الاتجاه النقدي", "الحالة", "ملحوظة"])
+    recurring = [("ايجار المحل SAMPLE", 5000, "شهري", "2027-01-05", "خارج"),
+                 ("مرافق واتصالات SAMPLE", 850, "شهري", "2027-01-08", "خارج"),
+                 ("بيع نقدي متكرر SAMPLE", 6000, "شهري", "2027-01-15", "داخل")]
+    for i, (name, amt, freq, due, direction) in enumerate(recurring):
+        r = 5 + i
+        put(ws, r, 1, name, fill=YELLOW); put(ws, r, 2, amt, fill=YELLOW, fmt=MONEY, align=CENTER)
+        put(ws, r, 3, freq, fill=YELLOW, align=CENTER); put(ws, r, 4, due, fill=YELLOW, align=CENTER)
+        put(ws, r, 5, direction, fill=YELLOW, align=CENTER)
+        put(ws, r, 6, f'=IF(D{r}="","",IF(DATEVALUE(D{r})<TODAY(),"متاخر",IF(DATEVALUE(D{r})<=TODAY()+7,"قريب","مجدول")))', fill=BLUE, align=CENTER)
+        put(ws, r, 7, "يولد مسودة في الويب ولا يرحل وحده")
+    put(ws, 9, 1, "توقع النقدية 8 اسابيع من 2026-12-29 SAMPLE", font=BOLD)
+    put(ws, 9, 2, "حد امان النقدية", font=BOLD); put(ws, 9, 3, 5000, fill=YELLOW, fmt=MONEY, align=CENTER)
+    header_row(ws, 10, ["الاسبوع", "افتتاحي", "داخل متوقع", "خارج متوقع", "صافي", "اقفال متوقع", "تنبيه"])
+    forecast_in = [0, 4000, 6000, 0, 0, 0, 6000, 0]
+    forecast_out = [0, 5850, 0, 7000, 0, 5850, 0, 0]
+    for i in range(8):
+        r = 11 + i
+        put(ws, r, 1, i + 1, align=CENTER)
+        put(ws, r, 2, "='لوحة المتابعة'!B7" if i == 0 else f"=F{r-1}", fill=BLUE, fmt=MONEY, align=CENTER)
+        put(ws, r, 3, forecast_in[i], fill=YELLOW, fmt=MONEY, align=CENTER)
+        put(ws, r, 4, forecast_out[i], fill=YELLOW, fmt=MONEY, align=CENTER)
+        put(ws, r, 5, f"=C{r}-D{r}", fill=BLUE, fmt=MONEY, align=CENTER)
+        put(ws, r, 6, f"=B{r}+E{r}", fill=BLUE, fmt=MONEY, align=CENTER)
+        put(ws, r, 7, f'=IF(F{r}<$C$9,"تحت حد الامان","فوق حد الامان")', fill=BLUE, align=CENTER)
+    put(ws, 19, 1, "ادنى اقفال متوقع", font=BOLD); put(ws, 19, 6, "=MIN(F11:F18)", fill=BLUE, font=BOLD, fmt=MONEY, align=CENTER)
+    put(ws, 20, 1, "فحص التوقع: اقفال اخير - (بداية + داخل - خارج)", font=BOLD)
+    put(ws, 20, 6, "=F18-(B11+SUM(C11:C18)-SUM(D11:D18))", fill=BLUE, font=BOLD, fmt=MONEY, align=CENTER)
+    put(ws, 22, 1, "الموازنة الشهرية مقابل فعلي ديسمبر SAMPLE", font=BOLD)
+    header_row(ws, 23, ["الحساب", "موازنة شهرية", "فعلي", "المتبقي", "نسبة الاستهلاك", "الحالة", "الكود"])
+    budgets = [("4000", 25000), ("5000", 10000), ("5100", 5000), ("5200", 14000), ("5300", 1000), ("5400", 1000)]
+    acc_names = {a[0]: a[1] for a in ACCOUNTS}
+    for i, (code, budget) in enumerate(budgets):
+        r = 24 + i; ar = ACC_ROW[code]
+        put(ws, r, 1, acc_names[code]); put(ws, r, 2, budget, fill=YELLOW, fmt=MONEY, align=CENTER)
+        actual = f"='دليل الحسابات'!G{ar}-'دليل الحسابات'!F{ar}" if code.startswith("4") else f"='دليل الحسابات'!F{ar}-'دليل الحسابات'!G{ar}"
+        put(ws, r, 3, actual, fill=BLUE, fmt=MONEY, align=CENTER)
+        put(ws, r, 4, f"=B{r}-C{r}", fill=BLUE, fmt=MONEY, align=CENTER)
+        put(ws, r, 5, f"=IF(B{r}=0,0,C{r}/B{r})", fill=BLUE, fmt="0.0%", align=CENTER)
+        put(ws, r, 6, f'=IF(C{r}>B{r},"تجاوز الموازنة",IF(E{r}>=0.9,"قريب من السقف","سليم"))', fill=BLUE, align=CENTER)
+        put(ws, r, 7, code, align=CENTER)
+    put(ws, 31, 1, "مطابقة بنك SAMPLE حتى 2026-12-31", font=BOLD)
+    recon_rows = [("رصيد البنك الافتتاحي", f"='دليل الحسابات'!D{ACC_ROW['1010']}-'دليل الحسابات'!E{ACC_ROW['1010']}"),
+                  ("صافي الحركات المطابقة", 2800),
+                  ("الرصيد المطابق", "=B32+B33"),
+                  ("رصيد كشف البنك المدخل", 42800),
+                  ("فرق المطابقة (كشف - مطابق)", "=B35-B34"),
+                  ("رصيد البنك في الدفاتر", f"='دليل الحسابات'!H{ACC_ROW['1010']}"),
+                  ("غير المطابق (دفاتر - مطابق)", "=B37-B34"),
+                  ("فحص: دفاتر - (مطابق + غير مطابق)", "=B37-(B34+B38)")]
+    for i, (label, value) in enumerate(recon_rows):
+        r = 32 + i
+        put(ws, r, 1, label, font=BOLD)
+        fill = YELLOW if isinstance(value, (int, float)) else BLUE
+        put(ws, r, 2, value, fill=fill, fmt=MONEY, align=CENTER)
+    put(ws, 40, 1, "لا تغلق المطابقة الا اذا كان فرق المطابقة صفر. صحة الدفاتر في الويب تنبيه متابعة لا حكم تدقيق.", font=SMALL)
+    ws.sheet_properties.tabColor = GOLD
+
     # ---------- 7) قائمة الشهر ----------
     ws = wb.create_sheet("قائمة الشهر")
     setup(ws, "قائمة مراجعة الشهر وحدود الأداة",
@@ -406,7 +501,7 @@ def build():
         "ليست إقفالًا محاسبيًا كاملًا لنهاية الشهر، ولا إعدادًا أو تقديمًا لأي إقرار ضريبي، ولا تدقيقًا أو مراجعة خارجية.",
         "كل الأسماء والمبالغ خيالية SAMPLE. استبدل الأرصدة الافتتاحية والقيود ببيانات مشروعك الحقيقية على نسختك الخاصة.",
         "قبل أي قرار رسمي راجع محاسبك ومتطلبات جهة التسجيل والضرائب المختصة.",
-        "الاصدار 2: في تطبيق الويب بداية فارغة ومسودة وترحيل وعكس وقفل فترة ونسخة JSON. اعداد: احمد عزت احمد — محاسب.",
+        "الاصدار 3: قوالب متكررة وتوقع نقدية وموازنة ومطابقة وصحة دفاتر، مع بداية فارغة ومسودة وترحيل وعكس وقفل فترة ونسخة JSON. اعداد: احمد عزت احمد — محاسب.",
     ]
     for i, note in enumerate(notes):
         rr = r + 2 + i
@@ -414,10 +509,38 @@ def build():
         put(ws, rr, 1, note, font=SMALL)
     ws.sheet_properties.tabColor = GOLD
 
+
+    # ---------- دليل الاستخدام (اخر شيت) ----------
+    ws = wb.create_sheet("دليل الاستخدام")
+    setup(ws, "دليل الاستخدام",
+          "ابدأ من الرئيسية، وارجع لها من رابط اعلى كل شيت. اصفر ادخال وازرق معادلات.",
+          [8, 86, 24])
+    header_row(ws, 4, ["#", "الخطوة", "الشيت"])
+    guide_rows = [
+        ("راجع دليل الحسابات وادخل الارصدة الافتتاحية حتى يصبح الفرق صفر", "دليل الحسابات"),
+        ("جرب عملية في الادخال السريع وافهم المدين والدائن قبل نسخ سطري القيد", "الإدخال السريع"),
+        ("سجل القيود في قيود اليومية وراقب فرق كل مرجع وميزان المراجعة", "قيود اليومية"),
+        ("راجع الارباح والخسائر والمركز المالي والعملاء والموردين", "التقارير"),
+        ("انشئ قوالب متكررة في الويب وولد مسودات مستحقة ثم راجعها قبل الترحيل", "التخطيط والمطابقة"),
+        ("حدث توقع 8 اسابيع وحد امان النقدية والافتراضات اسبوعيا", "التخطيط والمطابقة"),
+        ("قارن الموازنة الشهرية بالفعلي قبل تجاوز السقف", "التخطيط والمطابقة"),
+        ("طابق النقدية او البنك بتعليم الحركات ولا تغلق الا بفرق صفر", "التخطيط والمطابقة"),
+        ("اكتب مرجع المستند لكل قيد مهم وفلتر المفقود في الويب", "قيود اليومية"),
+        ("في نهاية الشهر اكمل قائمة الشهر وخذ نسخة احتياطية واقفل الشهر في الويب", "قائمة الشهر"),
+        ("حدود الاداة: تنظيم وتعلم ومراجعة توازن، ليست اقفالا كاملا ولا تقديم ضريبة ولا تدقيقا", "قائمة الشهر"),
+    ]
+    for i, (step, sheet) in enumerate(guide_rows):
+        r = 5 + i
+        put(ws, r, 1, i + 1, align=CENTER); put(ws, r, 2, step)
+        c = put(ws, r, 3, sheet, align=CENTER)
+        c.hyperlink = f"#'{sheet}'!A1"
+        c.font = Font(name="Calibri", size=11, bold=True, color="1D5FAE", underline="single")
+    ws.sheet_properties.tabColor = DEEP2
+
     wb.properties.creator = "Ahmed Ezzat Ahmed"
-    wb.properties.title = "دفاتر بداية المشروع الاصدار 2 — Small Business Starter Books"
+    wb.properties.title = "دفاتر بداية المشروع الاصدار 3 — Small Business Starter Books"
     wb.properties.description = "Starter books learning tool: chart of accounts, journal, trial balance, P&L and balance-sheet summary. Fictional SAMPLE data."
-    wb.active = wb["لوحة المتابعة"]
+    wb.active = wb["الرئيسية"]
     wb.save(OUT)
     print(f"Wrote {OUT} with {len(wb.sheetnames)} sheets: {wb.sheetnames}")
 

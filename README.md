@@ -9,7 +9,7 @@
 
 > كل الأسماء والمبالغ خيالية وموسومة **SAMPLE**. مشروع تعلّم وبورتفوليو.
 
-> **الاصدار 2 — 2026-12-27 للاستخدام الفعلي:** بداية فارغة للمستخدم الجديد مع حفظ بيانات الحاليين، SAMPLE اختياري، مسح كلي بتاكيد مزدوج وكتابة «مسح»، معالج ارصدة افتتاحية، قيود مسودة ومرحلة وعكسية بسبب، قفل فترة وملحوظات تدقيق، استيراد Excel وCSV بعناوين عربية وانجليزية ومعاينة واخطاء مرقمة بالصف، تصدير Excel منسق محلي من 6 شيتات من غير CDN، نسخة JSON واستعادة بتحقق، طباعة ودليل استخدام عربي. حدود الاداة كما هي: ليست اقفالا كاملا ولا تقديم ضريبة ولا تدقيقا.
+> **الاصدار 3 — 2026-12-29:** قوالب عمليات متكررة تولد مسودات مستحقة فقط ولا ترحل صامتا، توقع نقدية 8 اسابيع من المتكرر النقدي وافتراضات قابلة للادخال والاستبعاد مع حد امان وادنى رصيد، موازنة شهرية مقابل فعلي، مطابقة خفيفة للنقدية او البنك لا تغلق الا بفرق صفر، مرجع وحالة مستند لكل قيد ولوحة صحة دفاتر، وضع ليلي محفوظ، واستيراد قوالب Excel وCSV بمعاينة واخطاء مرقمة. بداية فارغة وSAMPLE اختياري ومسح بكتابة «مسح» وترحيل بيانات ونسخ v2 كما هي. حدود الاداة: ليست اقفالا كاملا ولا تقديم ضريبة ولا تدقيقا.
 
 
 ## ما الذي تفعله الأداة؟
@@ -35,15 +35,18 @@
 
 ## مصنف Excel المرافق
 
-`small-business-starter-books.xlsx` — 7 شيتات عربية RTL (أصفر = إدخال، أزرق = معادلات، إعداد طباعة A4):
+`small-business-starter-books.xlsx` — 10 شيتات عربية RTL، الرئيسية اولا ودليل الاستخدام اخيرا (أصفر = إدخال، أزرق = معادلات، إعداد طباعة A4):
 
-1. **لوحة المتابعة** — مؤشرات وفحوص فرق صفري.
+1. **الرئيسية** — روابط لكل الشيتات.
+2. **لوحة المتابعة** — مؤشرات وفحوص فرق صفري.
 2. **دليل الحسابات** — أرصدة افتتاحية وحركة وأرصدة حالية بمعادلات SUMIF.
 3. **الإدخال السريع** — نوع العملية يولّد الحسابين المدين والدائن بمعادلات.
 4. **قيود اليومية** — سطور القيود مع عمود فرق لكل مرجع يكشف عدم التوازن.
 5. **ميزان المراجعة** — مدين/دائن وفرق صفري.
 6. **التقارير** — أرباح وخسائر ومركز مالي وعملاء/موردون.
-7. **قائمة الشهر** — خطوات المراجعة وحدود الأداة.
+7. **التخطيط والمطابقة** — متكرر وتوقع 8 اسابيع وموازنة ومطابقة بفحوص صفرية.
+8. **قائمة الشهر** — خطوات المراجعة وحدود الأداة.
+9. **دليل الاستخدام** — خطوات البدء والعمل اليومي، وروابط رجوع للرئيسية من كل شيت.
 
 لإعادة توليد المصنف: `python3 build_workbook.py` (يتطلب `openpyxl`).
 
@@ -52,7 +55,7 @@
 | الملف | الوصف |
 |---|---|
 | `index.html` | التطبيق كاملًا في ملف واحد |
-| `small-business-starter-books.xlsx` | مصنف Excel من 7 شيتات |
+| `small-business-starter-books.xlsx` | مصنف Excel من 10 شيتات، الرئيسية اولا والدليل اخيرا |
 | `build_workbook.py` | سكربت توليد المصنف |
 | `sample-data.csv` | قيود SAMPLE بنفس صيغة الاستيراد/التصدير |
 | `preview.svg` | صورة معاينة المشروع |
@@ -68,6 +71,6 @@ python3 tests/run_tests.py
 
 ## English summary
 
-**Small Business Starter Books** is a single-file Arabic RTL web app plus a 7-sheet Excel workbook for learning and day-to-day starter bookkeeping: chart of accounts, quick entry that generates balanced journal entries, ledger, trial balance, P&L and balance-sheet summaries, AR/AP and cash/bank tracking, a month checklist, CSV import/export, and always-visible zero-difference checks. All data is fictional SAMPLE. It is a learning/control tool — not a full month-end close, tax filing, or audit.
+**Small Business Starter Books** is a single-file Arabic RTL web app plus a 10-sheet Excel workbook (Home first, guide last) for learning and day-to-day starter bookkeeping: chart of accounts, quick entry that generates balanced journal entries, ledger, trial balance, P&L and balance-sheet summaries, AR/AP and cash/bank tracking, a month checklist, recurring draft templates, an 8-week cash forecast, monthly budget vs actual, light cash/bank reconciliation, document references, a books-health panel, dark mode, CSV/Excel import/export, and always-visible zero-difference checks. All data is fictional SAMPLE. It is a learning/control tool — not a full month-end close, tax filing, or audit.
 
 By **Ahmed Ezzat Ahmed**, accountant — https://ahmedezzat72.github.io/

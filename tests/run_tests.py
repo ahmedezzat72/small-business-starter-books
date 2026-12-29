@@ -100,6 +100,35 @@ let badBk=false; try{{ restoreBackup({{app:'other',state:seedState()}}); }}catch
 out.backupForeignRejected = badBk;
 const mig = migrateState({{accounts:seedState().accounts,entries:[{{id:'x',date:'2026-01-01',desc:'old',source:'manual',lines:[{{account:'1000',debit:5,credit:0}},{{account:'4000',debit:0,credit:5}}]}}]}});
 out.migration = [mig.entries[0].status, mig.mode, mig.version];
+
+// v3 planning
+const fc = forecastCash(S,'2026-12-29',8);
+out.forecast = [fc.opening, fc.totalIn, fc.totalOut, fc.ending, fc.lowest, fc.weeks.length, fc.belowBufferWeeks];
+const fcEx = JSON.parse(JSON.stringify(S)); fcEx.forecastAssumptions[0].include=false;
+out.forecastExclude = forecastCash(fcEx,'2026-12-29',8).totalIn;
+const G = seedState(); G.recurring[0].nextDue='2026-12-01';
+const gen = generateRecurringDrafts(G,'2026-12-29');
+out.recurringGen = [gen.length, gen.every(e=>e.status==='draft'&&e.source==='recurring'), G.recurring[0].nextDue, profitLoss(G).netProfit];
+out.recurringStatus = [recurringStatus({{active:true,nextDue:'2026-12-01'}},'2026-12-29'), recurringStatus({{active:false,nextDue:'2026-12-01'}},'2026-12-29')];
+out.budget = budgetVsActual(S,'2026-12').filter(r=>r.budget).map(r=>[r.code,r.actual,r.pct,r.status]);
+const rc = reconSummary(S,'1010','2026-12-31',42800);
+out.recon = [rc.bookBalance, rc.clearedBalance, rc.difference, rc.unmatched.length, rc.unmatchedTotal, rc.canClose];
+const RC = seedState(); let reconThrew=false; try{{ closeRecon(RC,'1010','2026-12-31',1); }}catch(e){{ reconThrew=true; }}
+const period = closeRecon(RC,'1010','2026-12-31',42800);
+out.reconClose = [reconThrew, period.statementBalance, RC.reconPeriods.length];
+let reconDup=false; try{{ closeRecon(RC,'1010','2026-12-31',42800); }}catch(e){{ reconDup=true; }}
+out.reconDupRejected = reconDup;
+const health = booksHealth(S,'2026-12-29');
+out.health = [health.score, health.missingDocs, health.drafts, health.overdueRecurring];
+const recImp = parseRecurringRows(seedState(), [['الاسم','النوع','المبلغ','التكرار','الموعد التالي'],['ايجار','مصروف','5000','شهري','2027-02-01'],['خطا','مصروف','-5','شهري','2027-02-01']]);
+out.recImport = [recImp.accepted.length, recImp.rejected.length, recImp.rejected[0].row, recImp.accepted[0].type];
+const mig2 = migrateState({{accounts:seedState().accounts,entries:[],version:2}});
+out.migrationV3 = [mig2.version, Array.isArray(mig2.recurring), mig2.settings.cashBuffer];
+const bk2 = restoreBackup({{app:'small-business-starter-books',version:2,state:{{accounts:seedState().accounts,entries:seedState().entries,version:2}}}});
+out.backupV2Accepted = [bk2.version, bk2.entries.length];
+let badRec=false; try{{ const bad=seedState(); bad.recurring.push(bad.recurring[0]); restoreBackup(makeBackup(bad)); }}catch(e){{ badRec=true; }}
+out.backupDupRecurringRejected = badRec;
+out.emptyV3 = [E.recurring.length, E.forecastAssumptions.length, Object.keys(E.budgets).length];
 out.xmlSheets = (buildSpreadsheetML(seedState()).match(/<Worksheet /g)||[]).length;
 out.exportSheetNames = exportSheets(seedState()).map(s=>s.name);
 // CSV import rejects unbalanced + unknown-account groups, accepts good group
@@ -163,8 +192,22 @@ console.log(JSON.stringify(out));
         check("v2 Arabic import preview numbered errors", o["arImport"] == [1, 1, 4, "posted"], str(o["arImport"]))
         check("v2 JSON backup round-trip", o["backupRoundTrip"] == [12, 0], str(o["backupRoundTrip"]))
         check("v2 foreign backup rejected", o["backupForeignRejected"] is True)
-        check("v2 old data migration preserves posted", o["migration"] == ["posted", "real", 2], str(o["migration"]))
-        check("v2 formatted Excel export 6 sheets local", o["xmlSheets"] == 6, str(o["xmlSheets"]))
+        check("v2 old data migration preserves posted and upgrades v3", o["migration"] == ["posted", "real", 3], str(o["migration"]))
+        check("v3 formatted Excel export 9 sheets local", o["xmlSheets"] == 9, str(o["xmlSheets"]))
+        check("v3 forecast 8 weeks SAMPLE totals", o["forecast"] == [55950, 16000, 18700, 53250, 47250, 8, 0], str(o["forecast"]))
+        check("v3 forecast assumption exclusion", o["forecastExclude"] == 12000, str(o["forecastExclude"]))
+        check("v3 recurring generates draft only, advances due, profit unchanged", o["recurringGen"] == [1, True, "2027-01-01", 1150], str(o["recurringGen"]))
+        check("v3 recurring overdue/paused status", o["recurringStatus"] == ["overdue", "paused"])
+        check("v3 budget vs actual SAMPLE", o["budget"][0] == ["4000", 23600, 94.4, "near"] and o["budget"][2] == ["5100", 5000, 100, "near"], str(o["budget"]))
+        check("v3 recon summary SAMPLE bank", o["recon"] == [32800, 42800, 0, 3, -10000, True], str(o["recon"]))
+        check("v3 recon close only at zero + saved", o["reconClose"] == [True, 42800, 1], str(o["reconClose"]))
+        check("v3 recon duplicate period rejected", o["reconDupRejected"] is True)
+        check("v3 health score and missing doc", o["health"] == [57, 1, 0, 0], str(o["health"]))
+        check("v3 recurring Arabic import preview numbered errors", o["recImport"] == [1, 1, 3, "expense"], str(o["recImport"]))
+        check("v3 migration defaults", o["migrationV3"] == [3, True, 5000], str(o["migrationV3"]))
+        check("v3 accepts v2 JSON backup", o["backupV2Accepted"] == [3, 12], str(o["backupV2Accepted"]))
+        check("v3 duplicate recurring backup rejected", o["backupDupRecurringRejected"] is True)
+        check("v3 empty start clears planning", o["emptyV3"] == [0, 0, 0], str(o["emptyV3"]))
 
 # ---------- Responsive / UX statics ----------
 statics = {
@@ -181,6 +224,10 @@ statics = {
     "wipe + sample optional": "wipeBtn" in HTML and "sampleBtn" in HTML and "مسح" in HTML,
     "v2 guide + opening wizard + lock": all(x in HTML for x in ("دليل الاستخدام","معالج الارصدة الافتتاحية","قفل الفترة","ملحوظات التدقيق")),
     "v2 json + excel local no CDN": "backupBtn" in HTML and "exportXlsBtn" in HTML and "cdn" not in HTML.lower(),
+    "v3 dark mode persisted": "darkBtn" in HTML and "starter-books-dark" in HTML and "body.dark" in HTML,
+    "v3 planning UI": all(x in HTML for x in ("قوالب العمليات المتكررة","توقع النقدية 8 اسابيع","الموازنة الشهرية مقابل الفعلي","مطابقة النقدية او البنك","صحة الدفاتر")),
+    "v3 doc fields and filter": all(x in HTML for x in ("qDocRef","jDocStatus","fDoc","مرجع المستند")),
+    "v3 focus tabular 44": ":focus-visible" in HTML and "tabular-nums" in HTML and "min-height:44px" in HTML,
     "CSV import/export UI": "exportBtn" in HTML and "importFile" in HTML,
     "print stylesheet": "@media print" in HTML,
     "month checklist": "checklist" in HTML,
@@ -209,9 +256,10 @@ check("workbook file generated", xlsx.exists() and xlsx.stat().st_size > 5000)
 from openpyxl import load_workbook  # noqa: E402
 
 wb = load_workbook(xlsx)
-expected_sheets = ["لوحة المتابعة", "دليل الحسابات", "الإدخال السريع", "قيود اليومية",
-                   "ميزان المراجعة", "التقارير", "قائمة الشهر"]
-check("workbook has exactly the 7 Arabic sheets", wb.sheetnames == expected_sheets, str(wb.sheetnames))
+expected_sheets = ["الرئيسية", "لوحة المتابعة", "دليل الحسابات", "الإدخال السريع", "قيود اليومية",
+                   "ميزان المراجعة", "التقارير", "التخطيط والمطابقة", "قائمة الشهر", "دليل الاستخدام"]
+check("workbook Home first guide last 10 Arabic sheets", wb.sheetnames == expected_sheets, str(wb.sheetnames))
+check("workbook Home links and back-to-home", wb["الرئيسية"]["C5"].hyperlink is not None and wb["التخطيط والمطابقة"].cell(row=3, column=7).hyperlink is not None)
 check("all sheets RTL", all(wb[s].sheet_view.rightToLeft for s in expected_sheets))
 check("all sheets print fit-to-width A4 landscape",
       all(wb[s].page_setup.fitToWidth == 1 and wb[s].page_setup.orientation == "landscape"
@@ -276,6 +324,13 @@ if soffice:
                   abs((rep["E11"].value or 0) - 115150) < 0.005
                   and abs((rep["E23"].value or 0)) < 0.005,
                   f"{rep['E11'].value} {rep['E23'].value}")
+            plan = rwb["التخطيط والمطابقة"]
+            check("LO: forecast ending 53250 lowest 47250 check 0",
+                  abs((plan["F18"].value or 0) - 53250) < 0.005 and abs((plan["F19"].value or 0) - 47250) < 0.005 and abs((plan["F20"].value or 0)) < 0.005,
+                  f"{plan['F18'].value} {plan['F19'].value} {plan['F20'].value}")
+            check("LO: budget actual and recon diffs zero",
+                  abs((plan["C24"].value or 0) - 23600) < 0.005 and abs((plan["B36"].value or 0)) < 0.005 and abs((plan["B39"].value or 0)) < 0.005,
+                  f"{plan['C24'].value} {plan['B36'].value} {plan['B39'].value}")
             quick = rwb["الإدخال السريع"]
             check("LO: quick-entry examples generate accounts + zero diff",
                   str(quick["G5"].value) == "1000" and str(quick["H5"].value) == "4000"
