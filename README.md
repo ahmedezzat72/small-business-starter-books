@@ -9,6 +9,8 @@
 
 > كل الأسماء والمبالغ خيالية وموسومة **SAMPLE**. هذا مشروع تعلم وعرض مهارات.
 
+> **الإصدار 4، بتاريخ 01/01/2027:** سجل بنود مفتوحة للأسئلة التي لم تحسم بعد (مستند ناقص، وتحويل غير مفسر، ومالك دفع من جيبه، ودفعة في الطريق، واشتباه تكرار) بسؤال ومسؤول وموعد حسم وخطوة تالية وحل موثق لا يحذف البند، مع أولوية للمتاخر وأعمار وفحوص صفر، وقواعد تصنيف بكلمة مفتاحية تقترح نوع العملية والحساب في الإدخال السريع ولا تطبق ولا ترحل شيئا من غير ضغطة المستخدم، ومقارنة شهر بالشهر السابق حسب حسابات الإيرادات والمصروفات من القيود المرحلة فقط. وبيانات الإصدارات السابقة ترحل كما هي، ونسخة JSON أصبحت إصدار 4 وتقبل النسخ القديمة.
+>
 > **الإصدار 3، بتاريخ 29/12/2026:** قوالب عمليات متكررة تنشئ المسودات المستحقة فقط ولا ترحل أي قيد دون مراجعتك، وتوقع للنقدية لثمانية أسابيع من القوالب المتكررة التي تحرك النقدية والمبالغ المتوقعة التي تدخلها أو تستبعدها، مع الحد الأدنى الآمن للنقدية وأدنى رصيد متوقع، وموازنة شهرية مقابل المبلغ الفعلي، ومطابقة بسيطة للنقدية أو البنك لا تغلق إلا إذا كان الفرق صفرا، ومرجع مستند وحالة مستند لكل قيد، ولوحة حالة الدفاتر، ووضع ليلي محفوظ، واستيراد القوالب من Excel وCSV بمعاينة وأخطاء مرقمة برقم الصف. ويبدأ التطبيق فارغا لبياناتك الفعلية، والبيانات التجريبية (SAMPLE) اختيارية، والمسح الكلي بكتابة كلمة «مسح»، وبيانات الإصدار الثاني المحفوظة تبقى كما هي. وحدود الأداة واضحة: ليست إقفالا محاسبيا كاملا، ولا تقديما لأي ضريبة، ولا تدقيقا.
 
 ## ما الذي تفعله الأداة؟
@@ -34,7 +36,7 @@
 
 ## مصنف Excel المرافق
 
-`small-business-starter-books.xlsx` فيه 10 أوراق عربية من اليمين إلى اليسار، ورقة الرئيسية أولا ودليل الاستخدام أخيرا، والأصفر للإدخال والأزرق للمعادلات، مع إعداد طباعة A4، والتواريخ خلايا تاريخ حقيقية بصيغة يوم/شهر/سنة:
+`small-business-starter-books.xlsx` فيه 11 ورقة عربية من اليمين إلى اليسار، ورقة الرئيسية أولا ودليل الاستخدام أخيرا، والأصفر للإدخال والأزرق للمعادلات، مع إعداد طباعة A4، والتواريخ خلايا تاريخ حقيقية بصيغة يوم/شهر/سنة:
 
 1. **الرئيسية:** روابط إلى كل الأوراق.
 2. **لوحة المتابعة:** مؤشرات وفحوصات مطابقة يجب أن يكون فرقها صفرا.
@@ -44,8 +46,9 @@
 6. **ميزان المراجعة:** المدين والدائن والفرق الذي يجب أن يكون صفرا.
 7. **التقارير الملخصة:** الأرباح والخسائر والمركز المالي والمستحق من العملاء والمستحق للموردين.
 8. **التخطيط والمطابقة:** القوالب المتكررة وتوقع النقدية لثمانية أسابيع والموازنة الشهرية ومطابقة النقدية والبنك مع فحوصات المطابقة.
-9. **قائمة الشهر:** خطوات مراجعة الشهر وحدود الأداة.
-10. **دليل الاستخدام:** خطوات البدء والعمل اليومي، مع رابط رجوع إلى ورقة الرئيسية من كل ورقة.
+9. **البنود المفتوحة والقواعد:** بنود مفتوحة بمسؤول وموعد وفحص صفر، وقواعد تصنيف اقتراحية مع نص تجريبي، ومقارنة شهر بالشهر السابق.
+10. **قائمة الشهر:** خطوات مراجعة الشهر وحدود الأداة.
+11. **دليل الاستخدام:** خطوات البدء والعمل اليومي، مع رابط رجوع إلى ورقة الرئيسية من كل ورقة.
 
 ولإعادة بناء المصنف: `python3 build_workbook.py`، ويتطلب مكتبة `openpyxl`.
 
@@ -54,7 +57,7 @@
 | الملف | الوصف |
 |---|---|
 | `index.html` | التطبيق كاملا في ملف واحد |
-| `small-business-starter-books.xlsx` | مصنف Excel من 10 أوراق، الرئيسية أولا ودليل الاستخدام أخيرا |
+| `small-business-starter-books.xlsx` | مصنف Excel من 11 ورقة، الرئيسية أولا ودليل الاستخدام أخيرا |
 | `build_workbook.py` | برنامج بناء المصنف |
 | `sample-data.csv` | قيود تجريبية (SAMPLE) بصيغة الاستيراد والتصدير نفسها |
 | `preview.svg` | صورة معاينة المشروع، وهي رسم توضيحي |
@@ -70,6 +73,6 @@ python3 tests/run_tests.py
 
 ## English summary
 
-**Small Business Starter Books** is a single-file Arabic RTL web app plus a 10-sheet Excel workbook (Home first, guide last) for learning and day-to-day starter bookkeeping: chart of accounts, quick entry that generates balanced journal entries, ledger, trial balance, profit-and-loss and balance-sheet summaries, receivables and payables, cash and bank tracking, a month checklist, recurring draft templates, an 8-week cash forecast, monthly budget vs actual, light cash/bank reconciliation, document references, a books-health panel, dark mode, Excel/CSV import and export with DD/MM/YYYY dates, and always-visible zero-difference checks. All data is fictional SAMPLE. It is a learning and control tool, not a full month-end close, tax filing, or audit.
+**Small Business Starter Books** is a single-file Arabic RTL web app plus an 11-sheet Excel workbook (Home first, guide last) for learning and day-to-day starter bookkeeping: chart of accounts, quick entry that generates balanced journal entries, ledger, trial balance, profit-and-loss and balance-sheet summaries, receivables and payables, cash and bank tracking, a month checklist, recurring draft templates, an 8-week cash forecast, monthly budget vs actual, light cash/bank reconciliation, document references, a books-health panel, dark mode, an open-items register with owner and due date, suggestion-only classification rules, month-vs-previous-month comparison, Excel/CSV import and export with DD/MM/YYYY dates, and always-visible zero-difference checks. All data is fictional SAMPLE. It is a learning and control tool, not a full month-end close, tax filing, or audit.
 
 By **Ahmed Ezzat Ahmed**, accountant — https://ahmedezzat72.github.io/

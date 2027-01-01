@@ -129,6 +129,24 @@ out.backupV2Accepted = [bk2.version, bk2.entries.length];
 let badRec=false; try{{ const bad=seedState(); bad.recurring.push(bad.recurring[0]); restoreBackup(makeBackup(bad)); }}catch(e){{ badRec=true; }}
 out.backupDupRecurringRejected = badRec;
 out.emptyV3 = [E.recurring.length, E.forecastAssumptions.length, Object.keys(E.budgets).length];
+const osum = openItemsSummary(S,'2026-12-29');
+out.openItems = [osum.openCount, osum.openAmount, osum.overdueCount, osum.overdueAmount, osum.resolvedCount, osum.checkTypeDiff, osum.checkBucketDiff, osum.priority[0].id];
+out.openValidate = [
+  validateOpenItem(S,{{type:'missing_doc',date:'2026-12-29',amount:10,question:'س',owner:'أحمد',dueDate:'2026-12-28',status:'open'}}).ok,
+  validateOpenItem(S,{{type:'other',date:'2026-12-29',amount:10,question:'س',owner:'أحمد',dueDate:'2027-01-05',status:'resolved',resolution:''}}).ok,
+  validateOpenItem(S,{{type:'other',date:'2026-12-29',amount:10,question:'س',owner:'أحمد',dueDate:'2027-01-05',status:'open',account:'9999'}}).ok];
+const sug = suggestClassify(S,'فاتورة كهرباء المحل');
+const sugLongState = seedState(); sugLongState.classifyRules.push({{id:'crx',keyword:'كهرباء المحل',type:'expense',account:'5500',active:true}});
+const sugLong = suggestClassify(sugLongState,'فاتورة كهرباء المحل');
+out.suggest = [sug.account, sug.type, sugLong.account, suggestClassify(S,'شيء آخر تماما')];
+const cmp = periodComparison(S,'2026-12');
+out.comparison = [cmp.previousMonth, cmp.currentRevenue, cmp.previousRevenue, cmp.currentExpenses, cmp.currentNet, cmp.previousNet, cmp.checkDiff, cmp.rows.filter(r=>r.code==='4000')[0].pct];
+const cmpJan = periodComparison(S,'2027-01');
+out.comparisonJan = [cmpJan.currentRevenue, cmpJan.previousRevenue, cmpJan.netDiff, cmpJan.checkDiff];
+let badOpen=false; try{{ const bad=seedState(); bad.openItems.push(bad.openItems[0]); restoreBackup(makeBackup(bad)); }}catch(e){{ badOpen=true; }}
+out.backupDupOpenRejected = badOpen;
+out.emptyV4 = [E.openItems.length, E.classifyRules.length];
+out.healthOpen = [health.openOverdue, health.openCount];
 out.xmlSheets = (buildSpreadsheetML(seedState()).match(/<Worksheet /g)||[]).length;
 out.exportSheetNames = exportSheets(seedState()).map(s=>s.name);
 // CSV import rejects unbalanced + unknown-account groups, accepts good group
@@ -192,8 +210,8 @@ console.log(JSON.stringify(out));
         check("v2 Arabic import preview numbered errors", o["arImport"] == [1, 2, 4, "posted"], str(o["arImport"]))
         check("v2 JSON backup round-trip", o["backupRoundTrip"] == [12, 0], str(o["backupRoundTrip"]))
         check("v2 foreign backup rejected", o["backupForeignRejected"] is True)
-        check("v2 old data migration preserves posted and upgrades v3", o["migration"] == ["posted", "real", 3], str(o["migration"]))
-        check("v3 formatted Excel export 9 sheets local", o["xmlSheets"] == 9, str(o["xmlSheets"]))
+        check("v2 old data migration preserves posted and upgrades v3", o["migration"] == ["posted", "real", 4], str(o["migration"]))
+        check("v4 formatted Excel export 12 sheets local", o["xmlSheets"] == 12, str(o["xmlSheets"]))
         check("v3 forecast 8 weeks SAMPLE totals", o["forecast"] == [55950, 16000, 18700, 53250, 47250, 8, 0], str(o["forecast"]))
         check("v3 forecast assumption exclusion", o["forecastExclude"] == 12000, str(o["forecastExclude"]))
         check("v3 recurring generates draft only, advances due, profit unchanged", o["recurringGen"] == [1, True, "2027-01-01", 1150], str(o["recurringGen"]))
@@ -202,12 +220,20 @@ console.log(JSON.stringify(out));
         check("v3 recon summary SAMPLE bank", o["recon"] == [32800, 42800, 0, 3, -10000, True], str(o["recon"]))
         check("v3 recon close only at zero + saved", o["reconClose"] == [True, 42800, 1], str(o["reconClose"]))
         check("v3 recon duplicate period rejected", o["reconDupRejected"] is True)
-        check("v3 health score and missing doc", o["health"] == [57, 1, 0, 0], str(o["health"]))
+        check("v3 health score and missing doc", o["health"] == [50, 1, 0, 0], str(o["health"]))
         check("v3 recurring Arabic import preview numbered errors", o["recImport"] == [1, 1, 3, "expense"], str(o["recImport"]))
-        check("v3 migration defaults", o["migrationV3"] == [3, True, 5000], str(o["migrationV3"]))
-        check("v3 accepts v2 JSON backup", o["backupV2Accepted"] == [3, 12], str(o["backupV2Accepted"]))
+        check("v3 migration defaults", o["migrationV3"] == [4, True, 5000], str(o["migrationV3"]))
+        check("v3 accepts v2 JSON backup", o["backupV2Accepted"] == [4, 12], str(o["backupV2Accepted"]))
         check("v3 duplicate recurring backup rejected", o["backupDupRecurringRejected"] is True)
         check("v3 empty start clears planning", o["emptyV3"] == [0, 0, 0], str(o["emptyV3"]))
+        check("v4 open items summary SAMPLE", o["openItems"] == [3, 2150, 1, 600, 1, 0, 0, "oi1"], str(o["openItems"]))
+        check("v4 open item validation rejects due-before, undocumented resolve, unknown account", o["openValidate"] == [False, False, False], str(o["openValidate"]))
+        check("v4 classify suggestion longest keyword wins, no match null", o["suggest"] == ["5300", "expense", "5500", None], str(o["suggest"]))
+        check("v4 period comparison Dec vs Nov zero check pct null", o["comparison"] == ["2026-11", 23600, 0, 22450, 1150, 0, 0, None], str(o["comparison"]))
+        check("v4 period comparison Jan vs Dec", o["comparisonJan"] == [0, 23600, -1150, 0], str(o["comparisonJan"]))
+        check("v4 duplicate open item backup rejected", o["backupDupOpenRejected"] is True)
+        check("v4 empty start clears open items and rules", o["emptyV4"] == [0, 0], str(o["emptyV4"]))
+        check("v4 health includes overdue open items", o["healthOpen"] == [1, 3], str(o["healthOpen"]))
 
 # ---------- Responsive / UX statics ----------
 statics = {
@@ -226,6 +252,7 @@ statics = {
     "v2 json + excel local no CDN": "backupBtn" in HTML and "exportXlsBtn" in HTML and "cdn" not in HTML.lower(),
     "v3 dark mode persisted": "darkBtn" in HTML and "starter-books-dark" in HTML and "body.dark" in HTML,
     "v3 planning UI": all(x in HTML for x in ("قوالب العمليات المتكررة","توقع النقدية لثمانية أسابيع","الموازنة الشهرية مقابل المبلغ الفعلي","مطابقة النقدية أو البنك","حالة الدفاتر")),
+    "v4 open items rules comparison UI": all(x in HTML for x in ("البنود المفتوحة وقواعد التصنيف ومقارنة الفترات","قواعد تصنيف اقتراحية","مقارنة شهر بالشهر السابق","ruleSuggest","openTable","cmpTable")),
     "v3 doc fields and filter": all(x in HTML for x in ("qDocRef","jDocStatus","fDoc","مرجع المستند")),
     "v3 focus tabular 44": ":focus-visible" in HTML and "tabular-nums" in HTML and "min-height:44px" in HTML,
     "CSV import/export UI": "exportBtn" in HTML and "importFile" in HTML,
@@ -257,8 +284,8 @@ from openpyxl import load_workbook  # noqa: E402
 
 wb = load_workbook(xlsx)
 expected_sheets = ["الرئيسية", "لوحة المتابعة", "دليل الحسابات", "الإدخال السريع", "قيود اليومية",
-                   "ميزان المراجعة", "التقارير الملخصة", "التخطيط والمطابقة", "قائمة الشهر", "دليل الاستخدام"]
-check("workbook Home first guide last 10 Arabic sheets", wb.sheetnames == expected_sheets, str(wb.sheetnames))
+                   "ميزان المراجعة", "التقارير الملخصة", "التخطيط والمطابقة", "البنود المفتوحة والقواعد", "قائمة الشهر", "دليل الاستخدام"]
+check("workbook Home first guide last 11 Arabic sheets", wb.sheetnames == expected_sheets, str(wb.sheetnames))
 check("workbook Home links and back-to-home", wb["الرئيسية"]["C5"].hyperlink is not None and wb["التخطيط والمطابقة"].cell(row=3, column=7).hyperlink is not None)
 check("all sheets RTL", all(wb[s].sheet_view.rightToLeft for s in expected_sheets))
 check("all sheets print fit-to-width A4 landscape",
